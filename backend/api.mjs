@@ -575,6 +575,7 @@ export async function handleApi(request, env) {
   let pathname = "/";
   try { pathname = new URL(request.url).pathname.replace(/\/+$/, "") || "/"; } catch { return null; }
   if (!pathname.startsWith("/api/")) return null;
+  if (pathname === "/api/auth/config") return json({ sign_in_ready: false, email_link_ready: false });
   if (pathname === "/api/contact" || pathname === "/api/_site/contact") return handleContact(request, env);
   if (pathname === "/api/_site/events") return handleEvents(request, env);
   if (pathname === "/api/usage/composite") return handleUsage(request, env);

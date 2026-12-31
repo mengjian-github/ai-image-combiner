@@ -44,7 +44,7 @@ export function SectionBody({ section }: { section: ContentSection }) {
   return (
     <>
       {section.body ? (
-        <p className="ss-body">
+        <p className="ss-prose">
           <Rich text={section.body} />
         </p>
       ) : null}
@@ -79,7 +79,7 @@ export function SectionBody({ section }: { section: ContentSection }) {
             <li key={i}>
               {item.title ? <h3 className="ss-point-title">{item.title}</h3> : null}
               {item.body ? (
-                <p className="ss-body">
+                <p className="ss-prose">
                   <Rich text={item.body} />
                 </p>
               ) : null}

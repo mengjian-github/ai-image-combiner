@@ -235,7 +235,7 @@ export function PricingPage({ content, config }: NativeRouteProps) {
             {faq.map((q, i) => (
               <details key={i} className="ss-faq-item">
                 <summary>{q.question}</summary>
-                <p className="ss-body">
+                <p className="ss-prose">
                   <Rich text={q.answer} />
                 </p>
               </details>

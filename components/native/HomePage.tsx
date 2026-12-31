@@ -33,7 +33,7 @@ export function HomePage({ content, config }: NativeRouteProps) {
                     <li key={i}>
                       {item.title ? <h3 className="ss-point-title">{item.title}</h3> : null}
                       {item.body ? (
-                        <p className="ss-body">
+                        <p className="ss-prose">
                           <Rich text={item.body} />
                         </p>
                       ) : null}
@@ -49,12 +49,12 @@ export function HomePage({ content, config }: NativeRouteProps) {
                 <h2 className="ss-section-title" id="faq-title">
                   {section.title}
                 </h2>
-                {section.body ? <p className="ss-body">{renderCopy(section.body)}</p> : null}
+                {section.body ? <p className="ss-prose">{renderCopy(section.body)}</p> : null}
                 <div className="ss-faq">
                   {faq.map((q, i) => (
                     <details key={i} className="ss-faq-item">
                       <summary>{q.question}</summary>
-                      <p className="ss-body">
+                      <p className="ss-prose">
                         <Rich text={q.answer} />
                       </p>
                     </details>
