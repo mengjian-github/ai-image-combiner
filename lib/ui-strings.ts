@@ -15,7 +15,7 @@ export const uiStrings = {
   combine: "Combine images",
   working: "Cutting out the subject and building the composite…",
   workingShort: "Combining…",
-  resultReady: (kind: string) => `Composite image ready — ${kind}.`,
+  resultReady: "Composite image ready — {kind}.",
   swappedNote: "Swapped subject and background.",
   sampleLoaded: "Sample photos loaded.",
   trySample: "Try a sample",

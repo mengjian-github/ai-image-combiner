@@ -154,7 +154,7 @@ export function CombineTool({ ui }: CombineToolProps) {
 
   const finishRender = useCallback(
     (label: string) => {
-      setResultText(ui.resultReady(label));
+      setResultText(ui.resultReady.replace("{kind}", label));
       setDone(true);
       setMode("move");
     },
