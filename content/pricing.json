@@ -6,18 +6,18 @@
   "ctas": [
     {
       "label": "Get Pro monthly",
-      "href": "/pricing/",
+      "href": "/api/pay/checkout?plan=pro",
       "primary": true,
       "action": "checkout",
-      "product": "pro-monthly",
+      "product": "pro",
       "provider": "stripe"
     },
     {
       "label": "Get Pro yearly",
-      "href": "/pricing/",
+      "href": "/api/pay/checkout?plan=pro-annual",
       "primary": false,
       "action": "checkout",
-      "product": "pro-yearly",
+      "product": "pro-annual",
       "provider": "stripe"
     },
     {

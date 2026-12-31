@@ -602,12 +602,12 @@ export function CombineTool({ ui }: CombineToolProps) {
               <p className="tool-note">
                 {ui.pngProNote}{" "}
                 <a
-                  href="/api/pay/checkout?plan=pro-monthly"
+                  href="/api/pay/checkout?plan=pro"
                   data-shipsite-checkout
-                  data-product="pro-monthly"
+                  data-product="pro"
                   data-shipsite-cta
                   data-shipsite-moment="export"
-                  data-shipsite-offer="pro-monthly"
+                  data-shipsite-offer="pro"
                 >
                   {ui.getPro}
                 </a>

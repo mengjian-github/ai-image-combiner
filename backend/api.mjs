@@ -18,8 +18,8 @@ const PLANS = {
     ],
     limits: { compositesPerMonth: 30, exportPx: 1280, presets: 0, batch: 0 },
   },
-  "pro-monthly": {
-    tierId: "pro-monthly",
+  pro: {
+    tierId: "pro",
     name: "Pro Monthly",
     priceCents: 999,
     introPriceCents: 499,
@@ -36,8 +36,8 @@ const PLANS = {
     ],
     limits: { compositesPerMonth: 300, exportPx: 4000, presets: 10, batch: 50 },
   },
-  "pro-yearly": {
-    tierId: "pro-yearly",
+  "pro-annual": {
+    tierId: "pro-annual",
     name: "Pro Yearly",
     priceCents: 8900,
     period: "year",
@@ -164,8 +164,8 @@ function payStatus(env) {
     mode: key ? mode : "setup",
     project: env.SHIPSITE_PROJECT_ID || "",
     products: {
-      "pro-monthly": env.STRIPE_PRICE_PRO_MONTHLY || "",
-      "pro-yearly": env.STRIPE_PRICE_PRO_YEARLY || "",
+      "pro": env.STRIPE_PRICE_PRO || "",
+      "pro-annual": env.STRIPE_PRICE_PRO_ANNUAL || "",
     },
   };
 }
@@ -200,6 +200,9 @@ async function verifyStripeSignature(header, rawBody, secret) {
 }
 
 function originOf(request, env) {
+  // A preview returns to the origin it was actually served from, never a
+  // placeholder preview host; production returns to the public site URL.
+  if (env.SHIPSITE_ENVIRONMENT === "preview") return new URL(request.url).origin;
   return env.NEXT_PUBLIC_SITE_URL || new URL(request.url).origin;
 }
 
@@ -372,11 +375,11 @@ async function handlePayPlan(request, env) {
       limits: { ...p.limits, ...limitShape(p) },
     })),
     offer: {
-      id: "pro-monthly-intro",
-      tierId: "pro-monthly",
+      id: "pro-intro",
+      tierId: "pro",
       button: "Go Pro — $4.99 first month",
       terms: "Then $9.99/month. Cancel anytime.",
-      href: "/api/pay/checkout?plan=pro-monthly",
+      href: "/api/pay/checkout?plan=pro",
     },
     currency: "usd",
   });
@@ -430,7 +433,7 @@ async function handleCheckout(request, env) {
     "subscription_data[metadata][shipsite_project_id]": env.SHIPSITE_PROJECT_ID || "",
     "subscription_data[metadata][shipsite_tier_id]": planId,
   };
-  const priceId = planId === "pro-monthly" ? env.STRIPE_PRICE_PRO_MONTHLY : env.STRIPE_PRICE_PRO_YEARLY;
+  const priceId = planId === "pro" ? env.STRIPE_PRICE_PRO : env.STRIPE_PRICE_PRO_ANNUAL;
   if (priceId) {
     params["line_items[0][price]"] = priceId;
   } else {
@@ -441,8 +444,8 @@ async function handleCheckout(request, env) {
     params["line_items[0][price_data][product_data][metadata][shipsite_project_id]"] = env.SHIPSITE_PROJECT_ID || "";
     params["line_items[0][price_data][product_data][metadata][shipsite_tier_id]"] = planId;
   }
-  if (plan.introPriceCents && env.STRIPE_INTRO_PROMO_MONTHLY && planId === "pro-monthly") {
-    const promo = env.STRIPE_INTRO_PROMO_MONTHLY;
+  if (plan.introPriceCents && env.STRIPE_INTRO_PROMO && planId === "pro") {
+    const promo = env.STRIPE_INTRO_PROMO;
     if (/^promo_/.test(promo)) params["discounts[0][promotion_code]"] = promo;
     else params["discounts[0][coupon]"] = promo;
   }
