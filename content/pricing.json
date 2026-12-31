@@ -38,11 +38,11 @@
         },
         {
           "title": "Pro — monthly",
-          "body": "$9.99 a month. First month $4.99 for new customers. 300 composites a month, exports up to 4000 px on the long edge in JPG or transparent PNG, batches of up to 50 images on one background, and 10 saved presets."
+          "body": "Billed monthly. First month at the intro price for new customers. 300 composites a month, exports up to 4000 px on the long edge in JPG or transparent PNG, batches of up to 50 images on one background, and 10 saved presets."
         },
         {
           "title": "Pro — yearly",
-          "body": "$89 a year, billed yearly: about $7.42 a month, a saving of 26% against the monthly plan. The same 300 composites a month, 4000 px export limit, batches up to 50 images and 10 saved presets, and no intro price on this billing period."
+          "body": "Billed yearly, a saving of 26% against the monthly plan. The same 300 composites a month, 4000 px export limit, batches up to 50 images and 10 saved presets, and no intro price on this billing period."
         }
       ]
     },
@@ -117,7 +117,7 @@
     },
     {
       "question": "Does the first-month offer renew at the same price?",
-      "answer": "No. The $4.99 covers your first month only; from the next month the plan renews at $9.99 a month until you cancel. The yearly plan has no intro price."
+      "answer": "No. The intro price covers your first month only; from the next month the plan renews at the monthly rate shown on the plan card until you cancel. The yearly plan has no intro price."
     },
     {
       "question": "Which payment methods work, and do I get an invoice?",

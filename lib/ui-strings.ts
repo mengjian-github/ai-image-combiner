@@ -19,6 +19,7 @@ export const uiStrings = {
   swappedNote: "Swapped subject and background.",
   sampleLoaded: "Sample photos loaded.",
   trySample: "Try a sample",
+  trySampleHint: "No photos handy? Loads a sample pair, runs it, and shows the composite in the tool.",
   swap: "Swap subject and background",
   optScale: "Scale",
   optFeather: "Edge feather",

@@ -6,6 +6,36 @@ import type { ContentSection } from "./Rich";
 import { Rich, SectionBody } from "./Rich";
 import { PageShell } from "@/components/site/SiteChrome";
 
+type PlanFeature = { lead: string; sub?: string };
+
+const FREE_FEATURES: PlanFeature[] = [
+  { lead: "30 composites a month" },
+  { lead: "Built-in subject cutout and manual mask brush" },
+  { lead: "Background replacement and drop shadow" },
+  { lead: "Exports up to 1280 px as JPG, no watermark" },
+];
+
+// Each paid feature leads with what changes for the buyer; the counts and
+// formats sit underneath in small print.
+const PRO_FEATURES: PlanFeature[] = [
+  {
+    lead: "Cutouts clean enough to drop straight into a listing",
+    sub: "Transparent PNG and JPG up to 4000 px on the long edge",
+  },
+  {
+    lead: "Clear a whole product set in one pass, not one photo at a time",
+    sub: "One background and shadow applied to up to 50 photos in a batch",
+  },
+  {
+    lead: "Keep one consistent look across every photo",
+    sub: "10 saved background and shadow presets",
+  },
+  {
+    lead: "A month of listings without hitting the cap",
+    sub: "300 composites a month",
+  },
+];
+
 type Plan = {
   id: string;
   name: string;
@@ -13,7 +43,7 @@ type Plan = {
   compare?: string;
   period: string;
   note: string;
-  features: string[];
+  features: PlanFeature[];
   cta: string | null;
   product: string | null;
   href: string | null;
@@ -28,12 +58,7 @@ const PLANS: Record<"monthly" | "yearly", Plan[]> = {
       price: "$0",
       period: "forever",
       note: "No account needed",
-      features: [
-        "30 composites a month",
-        "Built-in subject cutout and manual mask brush",
-        "Background replacement and drop shadow",
-        "Exports up to 1280 px as JPG, no watermark",
-      ],
+      features: FREE_FEATURES,
       cta: null,
       product: null,
       href: null,
@@ -42,16 +67,9 @@ const PLANS: Record<"monthly" | "yearly", Plan[]> = {
       id: "pro",
       name: "Pro",
       price: "$4.99",
-      compare: "$9.99",
       period: "first month, then $9.99/month",
       note: "Cancel anytime",
-      features: [
-        "Full-resolution transparent PNG that drops straight into a listing",
-        "One background and shadow applied to up to 50 photos in a batch",
-        "10 saved background and shadow presets",
-        "300 composites a month",
-        "Exports up to 4000 px on the long edge",
-      ],
+      features: PRO_FEATURES,
       cta: "Get Pro monthly",
       product: "pro",
       href: "/api/pay/checkout?plan=pro",
@@ -65,12 +83,7 @@ const PLANS: Record<"monthly" | "yearly", Plan[]> = {
       price: "$0",
       period: "forever",
       note: "No account needed",
-      features: [
-        "30 composites a month",
-        "Built-in subject cutout and manual mask brush",
-        "Background replacement and drop shadow",
-        "Exports up to 1280 px as JPG, no watermark",
-      ],
+      features: FREE_FEATURES,
       cta: null,
       product: null,
       href: null,
@@ -79,16 +92,9 @@ const PLANS: Record<"monthly" | "yearly", Plan[]> = {
       id: "pro-annual",
       name: "Pro",
       price: "$7.42",
-      compare: "$9.99",
       period: "per month, billed $89 yearly",
       note: "Save 26% against monthly",
-      features: [
-        "Full-resolution transparent PNG that drops straight into a listing",
-        "One background and shadow applied to up to 50 photos in a batch",
-        "10 saved background and shadow presets",
-        "300 composites a month",
-        "Exports up to 4000 px on the long edge",
-      ],
+      features: PRO_FEATURES,
       cta: "Get Pro yearly",
       product: "pro-annual",
       href: "/api/pay/checkout?plan=pro-annual",
@@ -139,53 +145,33 @@ export function PricingPage({ content, config }: NativeRouteProps) {
             </div>
           </div>
 
-          <div className="plan-grid plan-grid-free">
-            {PLANS.monthly
-              .filter((plan) => !plan.product)
-              .map((plan) => (
-                <article key={plan.id} className="plan-card">
-                  <h3 className="plan-name">{plan.name}</h3>
-                  <p className="plan-price">{plan.price}</p>
-                  <p className="plan-period">{plan.period}</p>
-                  <p className="plan-note">{plan.note}</p>
-                  <ul className="plan-features">
-                    {plan.features.map((f, i) => (
-                      <li key={i}>{f}</li>
-                    ))}
-                  </ul>
-                  <a className="btn btn-secondary" href="/#tool">
-                    Combine two images free
-                  </a>
-                </article>
-              ))}
-          </div>
-
           {(["monthly", "yearly"] as const).map((p) => (
-            <div
-              key={p}
-              className="plan-grid"
-              data-period={p}
-              hidden={period !== p}
-            >
-              {PLANS[p].filter((plan) => Boolean(plan.product)).map((plan) => (
+            <div key={p} className="plan-grid" data-period={p} hidden={period !== p}>
+              {PLANS[p].map((plan) => (
                 <article
                   key={plan.id}
                   className={`plan-card${plan.featured ? " is-featured" : ""}`}
                 >
+                  {plan.featured ? <p className="plan-badge">Most popular</p> : null}
                   <h3 className="plan-name">{plan.name}</h3>
-                  <p className="plan-price-row">
-                    <span className="plan-price">{plan.price}</span>
-                    {plan.compare ? (
+                  {plan.compare ? (
+                    <p className="plan-price-row">
+                      <span className="plan-price">{plan.price}</span>
                       <s className="plan-compare" aria-label={`Regular price ${plan.compare}`}>
                         {plan.compare}
                       </s>
-                    ) : null}
-                  </p>
+                    </p>
+                  ) : (
+                    <p className="plan-price">{plan.price}</p>
+                  )}
                   <p className="plan-period">{plan.period}</p>
                   {plan.note ? <p className="plan-note">{plan.note}</p> : null}
                   <ul className="plan-features">
                     {plan.features.map((f, i) => (
-                      <li key={i}>{f}</li>
+                      <li key={i}>
+                        <span className="plan-feature-lead">{f.lead}</span>
+                        {f.sub ? <span className="plan-feature-sub">{f.sub}</span> : null}
+                      </li>
                     ))}
                   </ul>
                   {plan.cta && plan.href && plan.product ? (

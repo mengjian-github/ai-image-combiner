@@ -43,6 +43,33 @@ export function HomePage({ content, config }: NativeRouteProps) {
               </section>
             );
           }
+          if (section.id === "how-it-works" || section.id === "troubleshooting") {
+            const items = section.items || [];
+            return (
+              <section className="ss-section" key={section.id} id={section.id} aria-labelledby={`${section.id}-title`}>
+                <h2 className="ss-section-title" id={`${section.id}-title`}>
+                  {section.title}
+                </h2>
+                {section.body ? (
+                  <p className="ss-prose">
+                    <Rich text={section.body} />
+                  </p>
+                ) : null}
+                <div className="ss-points-grid">
+                  {items.map((item, i) => (
+                    <details key={i} className="ss-faq-item">
+                      <summary>{item.title}</summary>
+                      {item.body ? (
+                        <p className="ss-prose">
+                          <Rich text={item.body} />
+                        </p>
+                      ) : null}
+                    </details>
+                  ))}
+                </div>
+              </section>
+            );
+          }
           if (section.id === "faq") {
             return (
               <section className="ss-section" key={section.id} id="faq" aria-labelledby="faq-title">

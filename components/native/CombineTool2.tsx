@@ -523,7 +523,7 @@ export function CombineTool({ ui }: CombineToolProps) {
           className="tool-primary ss-primary"
           data-primary
           data-tool-primary
-          aria-disabled={!ready || working}
+          aria-disabled={working}
           aria-busy={working}
           onClick={() => {
             void run();
@@ -531,12 +531,16 @@ export function CombineTool({ ui }: CombineToolProps) {
         >
           {working ? ui.workingShort : ready ? ui.combine : ui.addBoth}
         </button>
-        <button type="button" className="tool-ghost" data-shipsite-sample onClick={() => void loadSample()}>
-          {ui.trySample}
-        </button>
         <button type="button" className="tool-ghost" onClick={swapSlots}>
           {ui.swap}
         </button>
+      </div>
+
+      <div className="tool-example-row">
+        <button type="button" className="tool-ghost" data-shipsite-sample onClick={() => void loadSample()}>
+          {ui.trySample}
+        </button>
+        <span className="tool-example-hint">{ui.trySampleHint}</span>
       </div>
 
       {nudge ? (
