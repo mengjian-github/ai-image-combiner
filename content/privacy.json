@@ -1,0 +1,72 @@
+{
+  "title": "Privacy Policy — AI Image Combiner",
+  "description": "How AI Image Combiner handles your images and account: the cutout and composite run in your browser, and nothing is uploaded to make them.",
+  "h1": "Privacy policy",
+  "heroText": "The subject cutout, the mask edit and the composite image are made in your browser. Your two images are not uploaded to a server for that work, so there is nothing on our side to keep.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-we-hold",
+      "title": "What we hold",
+      "body": "We hold as little as the job allows, and nothing from the tool itself.",
+      "items": [
+        {
+          "title": "Your images",
+          "body": "The images you drop into the tool stay in the browser tab. We do not receive them, store them, or use them to train anything."
+        },
+        {
+          "title": "An account, if you make one",
+          "body": "An email address and a hashed password, so your plan and presets follow you between visits."
+        },
+        {
+          "title": "Payment details",
+          "body": "Our payment provider (Stripe) holds the card details and sends us only the last four digits, the amount and the date. We never see a full card number."
+        },
+        {
+          "title": "Technical logs",
+          "body": "The usual request records — IP address, browser, page — kept briefly for security and counting visits."
+        }
+      ]
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+    },
+    {
+      "id": "cookies-and-analytics",
+      "title": "Cookies and analytics",
+      "body": "The [cookie policy](/cookies/) names each cookie and what it is for."
+    },
+    {
+      "id": "your-rights",
+      "title": "Your rights",
+      "body": "You can ask for a copy of what we hold about you, correct it, or have it deleted, and we answer within 30 days.",
+      "items": [
+        {
+          "title": "Deletion",
+          "body": "Close the account or write in from the address you signed up with; both remove your account, presets and history."
+        },
+        {
+          "title": "Objection",
+          "body": "Say the word and we stop using your data for any purpose beyond keeping your account working."
+        }
+      ]
+    },
+    {
+      "id": "contact",
+      "title": "Questions about this policy",
+      "body": "Write through the form on the [contact page](/contact/) and say it is a privacy request."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Privacy Policy — AI Image Combiner",
+        "url": "https://aiimagecombiner.dev/privacy/"
+      }
+    ]
+  }
+}

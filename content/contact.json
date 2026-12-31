@@ -1,0 +1,61 @@
+{
+  "title": "Contact AI Image Combiner",
+  "description": "Write to AI Image Combiner about a result from the tool, a missing feature, a Pro billing question, or a privacy request. Use the message form on this page.",
+  "h1": "Contact AI Image Combiner",
+  "heroText": "Send a message through the form on this page and it reaches the person who runs the site. Tell us which page you were on and what you expected; we answer within two working days.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-to-write-about",
+      "title": "What to write about",
+      "body": "Four kinds of message cover almost everything.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "A cutout with a missing edge, a drop shadow in the wrong place, or a composite image that will not download. Include the page address and what you expected to see."
+        },
+        {
+          "title": "A missing feature",
+          "body": "Say what you were trying to do and what stopped you. If a batch or a transparent export is what you need, tell us the job — that is how we decide what to build."
+        },
+        {
+          "title": "A Pro plan or billing question",
+          "body": "Include the email address you bought with and the date of the charge. If you are deciding whether to stop paying, the [refund and cancellation terms](/refund/) answer it first."
+        },
+        {
+          "title": "A privacy or deletion request",
+          "body": "Say which account or address to remove and we will confirm when it is done; the [privacy policy](/privacy/) explains what we hold."
+        }
+      ]
+    },
+    {
+      "id": "what-we-cannot-help-with",
+      "title": "What we cannot help with",
+      "body": "A few things are outside what this site does, so save your time writing in about them.",
+      "items": [
+        {
+          "title": "Editing someone else's images",
+          "body": "We cannot retouch a photo for you or produce a result on your behalf; the tool does that work in your browser."
+        },
+        {
+          "title": "Accounts on other sites",
+          "body": "A password, charge or result from Photoroom, Adobe Firefly or any other service is theirs to handle."
+        },
+        {
+          "title": "Copyright or removal requests about your own material",
+          "body": "If a sample photo on this site is yours and you want it gone, say so and we remove it."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ContactPage",
+        "name": "Contact AI Image Combiner",
+        "url": "https://aiimagecombiner.dev/contact/"
+      }
+    ]
+  }
+}
