@@ -23,38 +23,38 @@
       "items": [
         {
           "title": "Add the subject photo",
-          "body": "This is the shot whose subject you want to keep: a product, a person, a plant. Add both files in one go and swap which one is the subject if the order comes out wrong. If the shot has a lot of empty room around the object, crop closer first, because every extra pixel of wall slows the matte down."
+          "body": "The shot whose subject you want to keep: a product, a person, a plant. Add both files in one go and swap which one is the subject if the order comes out wrong. Crop close to the object first — empty wall only slows the matte down."
         },
         {
           "title": "Add the background",
-          "body": "Any photo or scene the subject should stand on. A background of the same pixel size makes the edge easier to judge, and a calm scene shows a bad edge sooner than a busy one. Open it in another tab first to check where the light comes from and which way a shadow should fall."
+          "body": "Any photo or scene the subject should stand on. A calm scene shows a bad edge sooner than a busy one. Check where the light comes from and which way a shadow should fall."
         },
         {
           "title": "Let the cutout appear, then move it",
-          "body": "An AI Image Combiner marks the subject with a device-side model and drops it onto the background. Drag to position it and scale it until it sits where the scene suggests. The model runs once per photo: moving or rotating the cutout afterwards does not repeat the cutout."
+          "body": "The model marks the subject and drops it onto the background. Drag and scale it until it sits where the scene suggests. It runs once per photo: moving or rotating afterwards does not repeat the cutout."
         },
         {
           "title": "Fix the edge with the mask brush",
-          "body": "Paint back a strap, a handle, a lock of hair the cutout missed, or erase a piece of background it kept. The mask brush works at full view and at zoom. Small strokes beat one long sweep, because every stroke can be undone on its own."
+          "body": "Paint back a strap, a handle or a lock of hair the cutout missed, or erase background it kept. Small strokes beat one long sweep, because every stroke can be undone on its own."
         },
         {
           "title": "Tune shadow, then download",
-          "body": "Set the shadow direction and softness so it matches the light in the scene, then export a JPG for a page that needs no alpha, or a transparent PNG when the image will be placed on another surface. The shadow travels with the PNG, so check it on a colored backdrop before you publish."
+          "body": "Set the shadow direction and softness to match the light in the scene, then export a JPG for a page or a transparent PNG for another surface. Check the PNG on a colored backdrop before you publish."
         },
         {
           "title": "Start from the sample photo",
-          "body": "Press \\\"Try a sample\\\" and the page loads a prepared subject photo and scene so you can watch the whole cutout, position and shadow pass before touching your own files. The sample photo is a starting point, not a template — replace both images whenever you are ready, and run it again after an update to see what changed."
+          "body": "Press the sample button to load a prepared subject and scene and watch the whole cutout, position and shadow pass before touching your own files. Replace both images whenever you are ready."
         }
       ]
     },
     {
       "id": "how-it-works",
       "title": "How the cutout and the merge work",
-      "body": "Everything happens in your browser: the model that finds the subject and the canvas that composites the two images both run on your device, so a photo never leaves it.",
+      "body": "Everything happens in your browser: the model that finds the subject and the canvas that composites the two images both run on your device, so a photo never leaves it. Plan limits are on the [pricing page](/pricing/).",
       "items": [
         {
           "title": "Where the files go",
-          "body": "Your two images are read into memory and never sent to a server, which is why local processing works on a train or a plane. An AI Image Combiner that runs in a recent desktop browser — Chrome or Edge — handles the model most smoothly. Close a finished tab and the pixels go with it."
+          "body": "Your two images are read into memory and never sent to a server, which is why local processing works on a train or a plane. Close a finished tab and the pixels go with it."
         },
         {
           "title": "What background removal does",
@@ -71,30 +71,6 @@
         {
           "title": "What you leave with",
           "body": "A single composite image. Export as a JPG when the destination is a listing or a page, or as a transparent PNG when the shop will place it on its own backdrop. No watermark is stamped on either export, and no strip of branding sits in a corner."
-        },
-        {
-          "title": "Why this is not a prompt box",
-          "body": "A generative combiner reads a sentence and paints a new picture from it, so the real product, print or face you started with is redrawn. An AI Image Combiner keeps the cutout pixel for pixel as you photographed it, and changes only its position, its edge and its shadow. That difference matters most when the label text, a serial number or the shape of the item has to stay exactly as it is."
-        },
-        {
-          "title": "What the model is good at and where it stops",
-          "body": "It is accurate on a clear subject against a plain or busy background: a bottle, a shoe, a plant on a table. It struggles with transparent glass, mirror reflections and full skirts against similar colors. Those are the moments the mask brush exists for, which is why the brush belongs in the first screen of an AI Image Combiner rather than in an advanced menu."
-        },
-        {
-          "title": "Photo sizes and how a large one behaves",
-          "body": "A twelve-megapixel phone photo is painful but not impossible: the cutout will be slower, and a brush stroke that looks fine at fit-to-screen can be several pixels wide at 100%. Crop the frame to the object before you start if the photo has a lot of wall around it, and export at a size the destination can show."
-        },
-        {
-          "title": "What the result never does",
-          "body": "It never repaints the subject, never adds objects that were not in either photo, and never changes a color you did not ask it to change. If the composite image comes back with a different label or a softer face than the photo, you are looking at a different kind of tool."
-        },
-        {
-          "title": "What background removal will not handle for you",
-          "body": "A crowded market scene, a pet with long fur and a sneaker against a brick wall: the first pass will be rough on all three. That is expected. The rough matte is where you start, not where you finish; the mask brush and the edge slider do the last part."
-        },
-        {
-          "title": "A practical order of work",
-          "body": "First confirm the subject is whole, then set the scale, then the shadow direction and softness, then the feather, and last the mask brush for the leftover bits. Changing scale or shadow after brushing moves the shadow with the matte, so do the brush work before you commit the edge."
         }
       ]
     },
@@ -167,52 +143,20 @@
           "body": "Glass and foil reflect the room, so the model treats the reflection as background. Paint the missing interior back with the mask brush. The reflection will then render in the composite and read as glass."
         },
         {
-          "title": "A stray blob of old background survives",
-          "body": "It is paint residue in the matte. Brush it black over the whole blob, then re-check the shadow — the shadow is built from the matte, so it shrinks with it."
-        },
-        {
-          "title": "The result looks pasted, not shot",
-          "body": "Three gives it away: a shadow that points away from the scene's light, a subject edge as sharp as the camera can record, and a scale where the subject is larger than the scene predicts. Fix all three before re-exporting."
-        },
-        {
-          "title": "The cutout stalls or never appears",
-          "body": "On a very large photo the model may take several seconds, and a first-ever run downloads the model. If the page stops responding, close other heavy tabs and retry; if it still fails, try a photo under a few megapixels and export small first."
-        },
-        {
-          "title": "A saved preset does not fit the new photo",
-          "body": "A preset stores the background, position and shadow you tuned, not the cutout. Its position is relative to the canvas, so a taller or wider subject may need a nudge. Load the preset, then drag once before exporting."
-        },
-        {
           "title": "The edge has a bright fringe",
           "body": "On a dark background, a grey or white rim shows against a dark scene. Feather it slightly, then step the edge down if the fringe stays. Fringes come from pixels near the boundary that mixed subject and old background, so erase one row with the mask brush rather than shrinking the whole object."
-        },
-        {
-          "title": "A background pattern bleeds through the subject",
-          "body": "A striped wall or table keeps appearing as ghost lines across a light garment. Brush the matte solid white over the interior. If the model keeps adding the pattern back, load the photo again and paint the whole interior first."
-        },
-        {
-          "title": "The subject has a hole in it",
-          "body": "It happens most with an object held in a hand or sitting inside a frame, where the gap is small. Zoom in, paint the gap white, and leave a tiny margin. A ring or a letter O keeps a real hole only when you paint that hole transparent on purpose."
-        },
-        {
-          "title": "Copy-pasting? No — the file will not load",
-          "body": "An HEIC, a RAW file or an oversized panorama may not open as-is. Save it as a JPG or a PNG first, then drop it again. A screenshot of a product usually works better than the photo it came from, because the edges are already cropped."
         },
         {
           "title": "The shadow looks like a second object",
           "body": "A hard, dark copy of the silhouette is an edge with almost no feather and a softness dialled back. Raise the softness, shrink the shadow, and place it under the base. If the shadow points to the wrong side, the light in the scene sits elsewhere — move it there."
         },
         {
-          "title": "One side of the cutout is clean and the other is not",
-          "body": "The side facing the window gets overexposed and the edge vanishes into the white sweep, so the model loses it. In that case the mask brush has to add the missing side instead of the model. Shade the product more evenly next time you shoot it."
+          "title": "The result looks pasted, not shot",
+          "body": "Three gives it away: a shadow that points away from the scene's light, a subject edge as sharp as the camera can record, and a scale where the subject is larger than the scene predicts. Fix all three before re-exporting."
         },
         {
-          "title": "The subject is missing after export",
-          "body": "If the downloaded PNG opens empty in another app, that app is flattening transparency onto white and the subject is white, or the viewer is ignoring the alpha channel. Open the file in a browser or against a colored backdrop, then confirm the cutout is there before blaming the export."
-        },
-        {
-          "title": "The page is slow after five or six photos",
-          "body": "Each composite keeps its images in the tab's memory. After several photos on one device, refresh the page and the tool starts clean. The model is cached, so a refresh does not force another download."
+          "title": "Copy-pasting? No — the file will not load",
+          "body": "An HEIC, a RAW file or an oversized panorama may not open as-is. Save it as a JPG or a PNG first, then drop it again. A screenshot of a product usually works better than the photo it came from, because the edges are already cropped."
         }
       ]
     },
