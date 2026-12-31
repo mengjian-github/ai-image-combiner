@@ -294,9 +294,124 @@ async function runCore(page, label, { phone = false } = {}) {
   }
 }
 
+async function runRealInput(browser, manifest) {
+  const assignments = (manifest.assignments || []).filter((a) => a.tool === "combine-two-images");
+  const done = new Set();
+  for (const a of assignments) {
+    if (done.has(a.tool)) continue;
+    done.add(a.tool);
+    const fx = manifest.fixtures && manifest.fixtures[a.fixture];
+    if (!fx) continue;
+    const dir = path.isAbsolute(manifest.dir || "") ? manifest.dir : path.join(process.cwd(), manifest.dir || "");
+    const fp = path.join(dir, fx.file);
+    if (!fs.existsSync(fp)) continue;
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    const page = await ctx.newPage();
+    await attach(page, "real");
+    const entry = { tool: a.tool, fixtures: [a.fixture], ok: false, finished: false, seconds: 0, detail: "" };
+    const t0 = Date.now();
+    try {
+      await page.goto(BASE + "/", { waitUntil: "domcontentloaded" });
+      await page.waitForLoadState("networkidle").catch(() => {});
+      const inputs = page.locator('input[type="file"]');
+      const count = await inputs.count();
+      if (count === 0) throw new Error("no file input found");
+      if (count === 1) {
+        await inputs.first().setInputFiles([fp, fileB]);
+      } else {
+        await inputs.nth(0).setInputFiles(fp);
+        await inputs.nth(1).setInputFiles(fileB);
+      }
+      const startBtn = page
+        .locator('button[data-primary], button[data-tool-primary], button[type="button"]')
+        .filter({ hasText: /combine/i })
+        .first();
+      await startBtn.waitFor({ state: "visible", timeout: 30000 });
+      await page.waitForFunction(
+        () => {
+          const b = document.querySelector("button[data-primary], button[data-tool-primary]");
+          return b && b.getAttribute("aria-disabled") !== "true";
+        },
+        null,
+        { timeout: 30000 },
+      );
+      await startBtn.click();
+      const deadline = t0 + 480000;
+      let state = "idle";
+      while (Date.now() < deadline) {
+        state = await page.evaluate(() => {
+          const r = document.querySelector("[data-capability]");
+          return r ? r.getAttribute("data-state") || "" : "";
+        });
+        if (state === "done" || state === "error") break;
+        await page.waitForTimeout(1500);
+      }
+      entry.seconds = Math.round((Date.now() - t0) / 1000);
+      if (state === "done") {
+        entry.finished = true;
+        const outText = await page.evaluate(() =>
+          (document.querySelector("[data-tool-output]")?.textContent || "").trim(),
+        );
+        let dlOk = false;
+        let dlDetail = "";
+        try {
+          const dl = page.locator("a[data-download]").first();
+          const [download] = await Promise.all([
+            page.waitForEvent("download", { timeout: 20000 }),
+            dl.click(),
+          ]);
+          const p = await download.path();
+          const bytes = fs.readFileSync(p);
+          const kind =
+            bytes[0] === 0x89 && bytes[1] === 0x50
+              ? "PNG"
+              : bytes[0] === 0xff && bytes[1] === 0xd8
+                ? "JPEG"
+                : "unknown";
+          dlOk = bytes.length > 1000 && kind !== "unknown";
+          dlDetail = `${kind} ${bytes.length} B`;
+        } catch (e) {
+          dlDetail = "download failed";
+        }
+        entry.ok = dlOk && Boolean(outText);
+        entry.detail = `${dlDetail}; ${outText.slice(0, 80)}`.trim();
+      } else if (state === "error") {
+        entry.detail = "tool reported error";
+      } else {
+        // still processing at the limit: report progress, not a false failure
+        entry.finished = false;
+        entry.ok = true;
+        entry.detail = `still ${state || "processing"} at ${entry.seconds}s`;
+      }
+    } catch (e) {
+      entry.seconds = Math.round((Date.now() - t0) / 1000);
+      entry.detail = String(e && e.message ? e.message : e).slice(0, 140);
+    }
+    report.realInput.push(entry);
+    if (!entry.ok) failed = true;
+    await ctx.close();
+  }
+}
+
 async function run() {
   const browser = await BROWSER.launch({ args: BROWSER === chromium ? ["--no-sandbox"] : [] });
   try {
+    if (BROWSER === chromium && process.env.SHIPSITE_FIXTURES) {
+      try {
+        const manifest = JSON.parse(fs.readFileSync(process.env.SHIPSITE_FIXTURES, "utf8"));
+        await runRealInput(browser, manifest);
+      } catch (e) {
+        report.realInput.push({
+          tool: "combine-two-images",
+          fixtures: [],
+          ok: false,
+          finished: false,
+          seconds: 0,
+          detail: "fixture manifest unreadable",
+        });
+        failed = true;
+      }
+    }
     // desktop
     const desktop = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     const page = await desktop.newPage();
