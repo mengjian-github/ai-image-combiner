@@ -536,11 +536,16 @@ export function CombineTool({ ui }: CombineToolProps) {
         </button>
       </div>
 
-      <div className="tool-example-row">
-        <button type="button" className="tool-ghost" data-shipsite-sample onClick={() => void loadSample()}>
-          {ui.trySample}
-        </button>
-        <span className="tool-example-hint">{ui.trySampleHint}</span>
+      <div className="tool-example" data-shipsite-sample-block>
+        <div className="tool-example-row">
+          <button type="button" className="tool-ghost" data-shipsite-sample onClick={() => void loadSample()}>
+            {ui.trySample}
+          </button>
+          <span className="tool-example-hint">{ui.trySampleHint}</span>
+        </div>
+        <p className="tool-note tool-example-output" data-tool-output data-shipsite-sample-output aria-live="polite">
+          {outputText || ui.resultIdle}
+        </p>
       </div>
 
       {nudge ? (
@@ -552,12 +557,6 @@ export function CombineTool({ ui }: CombineToolProps) {
       {runError ? (
         <p className="tool-error" role="alert">
           {runError}
-        </p>
-      ) : null}
-
-      {outputText ? (
-        <p className="tool-note" data-tool-output>
-          {outputText}
         </p>
       ) : null}
 

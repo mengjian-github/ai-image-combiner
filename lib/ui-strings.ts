@@ -16,6 +16,7 @@ export const uiStrings = {
   working: "Cutting out the subject and building the composite…",
   workingShort: "Combining…",
   resultReady: "Composite image ready — {kind}.",
+  resultIdle: "No composite yet — run the tool or try the sample; the result appears here.",
   swappedNote: "Swapped subject and background.",
   sampleLoaded: "Sample photos loaded.",
   trySample: "Try a sample",

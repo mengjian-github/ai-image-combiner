@@ -1567,6 +1567,9 @@
   padding-top: 10px;
   border-top: 1px dashed var(--line);
 }
+.tool-example-output {
+  margin: 8px 0 0;
+}
 .tool-example-hint {
   font-size: 14px;
   color: var(--muted, var(--text));
