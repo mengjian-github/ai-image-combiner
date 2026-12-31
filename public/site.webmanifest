@@ -1,0 +1,16 @@
+{
+  "name": "AI Image Combiner",
+  "short_name": "AI Image Combiner",
+  "description": "Combine a subject or product photo with any background in your browser. Fix edges with a mask brush, adjust the shadow, download free — no signup, no watermark.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#d9a227",
+  "theme_color": "#d9a227",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

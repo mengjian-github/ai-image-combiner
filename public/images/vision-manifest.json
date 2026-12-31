@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-31T06:38:37.292Z",
+  "assets": {
+    "/images/mug-on-counter.png": {
+      "path": "/images/mug-on-counter.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "A speckled beige ceramic mug stands on a wooden kitchen counter. A patterned towel hangs at lower left above a green cabinet, with a hanging plant and kitchen items in the dim background.",
+      "subjectTags": [
+        "ceramic mug",
+        "kitchen counter",
+        "still life",
+        "dim lighting",
+        "interior",
+        "towel"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-31T06:38:37.292Z",
+      "sourceEtag": "3ebf8bb5eec7b68c086056af47c4f561"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-31T06:38:37.292Z"
+  }
+}

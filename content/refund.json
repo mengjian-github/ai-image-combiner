@@ -1,0 +1,53 @@
+{
+  "title": "Refund and Cancellation Policy — AI Image Combiner",
+  "description": "How to cancel AI Image Combiner Pro, what the 14-day refund covers, and how to ask for one through the contact form.",
+  "h1": "Refund and cancellation policy",
+  "heroText": "Pro can be cancelled at any time from your plan page, and an unused subscription can be refunded within 14 days of the charge. This page says how both work.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "cancelling",
+      "title": "Cancelling Pro",
+      "body": "Cancel from the plan page; the plan stays active to the end of the period you paid for.",
+      "items": [
+        {
+          "title": "Monthly",
+          "body": "The plan ends on the next renewal date and no further charge is made."
+        },
+        {
+          "title": "Yearly",
+          "body": "The plan runs to the end of the year you paid for and does not renew; ask for a refund within 14 days of the charge if it is unused."
+        }
+      ]
+    },
+    {
+      "id": "refunds",
+      "title": "Refunds",
+      "body": "A subscription that has not been used is refunded in full within 14 days of the charge.",
+      "items": [
+        {
+          "title": "Unused first month",
+          "body": "Refunded in full, including the $4.99 intro month, if you have made no Pro export since paying."
+        },
+        {
+          "title": "Used period",
+          "body": "Once you have made a Pro export, the charge is not refunded; cancel instead so your plan stops renewing."
+        },
+        {
+          "title": "How to ask",
+          "body": "Use the message form on the [contact page](/contact/), include the email you paid with and the charge date, and we reply within two working days."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Refund and Cancellation Policy — AI Image Combiner",
+        "url": "https://aiimagecombiner.dev/refund/"
+      }
+    ]
+  }
+}

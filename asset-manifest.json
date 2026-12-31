@@ -1,0 +1,12 @@
+{
+  "available": [
+    "/images/mug-on-counter.png",
+    "/images/vision-manifest.json",
+    "/images/entities/export-size.svg",
+    "/images/entities/transparent-png-export.svg",
+    "/images/entities/batch-same-background-on-many-photos.svg",
+    "/images/entities/saved-presets.svg",
+    "/images/entities/watermark-on-the-download.svg"
+  ],
+  "missing": []
+}
