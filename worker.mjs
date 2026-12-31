@@ -90,6 +90,10 @@ function loadCspManifest(env, requestUrl) {
 
 // Request pathname -> manifest route key. Must stay behavior-identical to
 // routeKeyForDistPath in scripts/generate-csp-manifest.mjs.
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
+import { handleApi, fulfillStripeEvent } from "./backend/api.mjs";
+
 export function cspRouteKey(pathname) {
   let path = pathname;
   if (path.endsWith("/index.html")) path = path.slice(0, -"/index.html".length);
@@ -202,6 +206,17 @@ export default {
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
+    // Platform auth first, then the relay (entitlement fulfillment), then the
+    // site's own /api routes, then static assets.
+    const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
+    if (authResponse) return authResponse;
+    const relayResponse = await handleShipsiteRelay(request, env, {
+      projectId: env.SHIPSITE_PROJECT_ID,
+      fulfill: (event, fulfillEnv) => fulfillStripeEvent(event, fulfillEnv || env),
+    });
+    if (relayResponse) return relayResponse;
+    const apiResponse = await handleApi(request, env);
+    if (apiResponse) return apiResponse;
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);

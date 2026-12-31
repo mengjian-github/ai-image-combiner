@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
 import { AccountArea } from "@/components/AccountArea";
 import { SiteEvents } from "@/components/SiteEvents";
+import { uiStringsFor } from "@/lib/ui-strings";
 
 type ChromeProps = {
   config: SiteConfig;
@@ -28,6 +29,7 @@ export function SiteHeader({ config, currentPath }: ChromeProps) {
   const pathname = usePathname();
   const activePath = currentPath || pathname || "/";
   const [open, setOpen] = useState(false);
+  const ui = uiStringsFor(config.language);
 
   useEffect(() => {
     if (!open) return;
@@ -51,13 +53,13 @@ export function SiteHeader({ config, currentPath }: ChromeProps) {
           <span className="site-brand-name">{config.brandName}</span>
         </a>
 
-        <nav className="site-nav" aria-label="Main navigation">
+        <nav className="site-nav" aria-label={ui.navMain}>
           {nav.map((item) => (
             <a
               key={item.href}
               href={item.href}
               className="site-nav-link"
-              aria-current={isActive(item.href, currentPath) ? "page" : undefined}
+              aria-current={isActive(item.href, activePath) ? "page" : undefined}
             >
               {item.label}
             </a>
@@ -75,14 +77,14 @@ export function SiteHeader({ config, currentPath }: ChromeProps) {
             aria-controls="site-drawer"
             onClick={() => setOpen((v) => !v)}
           >
-            {open ? "Close" : "Menu"}
+            {open ? ui.menuClose : ui.menuOpen}
           </button>
         </div>
       </div>
 
       {open ? (
         <div id="site-drawer" className="site-drawer">
-          <nav className="site-drawer-nav" aria-label="Mobile navigation">
+          <nav className="site-drawer-nav" aria-label={ui.navMobile}>
             {nav.map((item) => (
               <a
                 key={item.href}
@@ -106,7 +108,6 @@ export function SiteHeader({ config, currentPath }: ChromeProps) {
 
 export function SiteFooter({ config, currentPath }: ChromeProps) {
   const groups = config.footerGroups || [];
-  const nav = config.nav || [];
 
   return (
     <footer className="ss-footer site-footer">
@@ -139,16 +140,6 @@ export function SiteFooter({ config, currentPath }: ChromeProps) {
               </ul>
             </div>
           ))}
-          <div className="site-footer-group">
-            <h2 className="site-footer-title">This site</h2>
-            <ul>
-              {nav.map((item) => (
-                <li key={item.href + item.label}>
-                  <a href={item.href}>{item.label}</a>
-                </li>
-              ))}
-            </ul>
-          </div>
         </div>
       </div>
     </footer>
@@ -163,7 +154,7 @@ export function PageShell({
   return (
     <>
       <a className="ss-skip" href="#main">
-        Skip to main content
+        {uiStringsFor(config.language).skipToMain}
       </a>
       <SiteHeader config={config} currentPath={currentPath} />
       <main id="main">{children}</main>
