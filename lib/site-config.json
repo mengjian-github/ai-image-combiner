@@ -1344,6 +1344,8 @@
     }
   ],
   "footerNote": "AI Image Combiner is an independent site and is not affiliated with Adobe, Photoroom or Canva. Your photos are cut out and combined in your browser, never uploaded.",
+  "contactEmail": "hello@aiimagecombiner.dev",
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-RY2DDPS7QT",
     "clarity": "101fciv0o6u",
