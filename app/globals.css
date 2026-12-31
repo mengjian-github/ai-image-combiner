@@ -514,6 +514,12 @@
   font-size: 15px;
   margin: 0;
 }
+.tool .tool-run-row > button,
+.tool .tool-example-row > button {
+  min-height: 52px;
+  height: 52px;
+  padding-block: 0;
+}
 .tool-run-row {
   display: flex;
   align-items: center;
@@ -1792,8 +1798,10 @@
     flex: 1 1 100%;
     max-width: none;
   }
-  .tool-run-row > .tool-ghost,
-  .tool-example-row > .tool-ghost {
+  .tool-run-row > button,
+  .tool-example-row > button {
+    width: 100%;
+    max-width: none;
     flex: 1 1 100%;
   }
   .page-hero {
