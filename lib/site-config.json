@@ -1,0 +1,1356 @@
+{
+  "title": "AI Image Combiner — Combine Two Images Free in Your Browser",
+  "description": "Combine a subject or product photo with any background in your browser. Fix edges with a mask brush, adjust the shadow, download free — no signup, no watermark.",
+  "brandName": "AI Image Combiner",
+  "domain": "aiimagecombiner.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "AI Image Combiner — Combine Two Images Free in Your Browser",
+      "description": "Combine a subject or product photo with any background in your browser. Fix edges with a mask brush, adjust the shadow, download free — no signup, no watermark.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Image Combiner",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "9933c39f8ad5bc8c1d74359aacfafac4bb115b73ebcc80409a90dd52c86da48f",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:e6e30e1de62caf09141dc5315167046054fce502f2135a1cc36cf652d4d7ba89",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-31"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "AI Image Combiner Pricing — Free Tier and Pro Plan",
+      "description": "See what AI Image Combiner costs: a free tier for standard compositions, and Pro for high-resolution transparent exports and batch background swaps.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "fa0c86f739d1c163e657731c70925a28ddbd5d109adf626c566e82b9ccdb20a9",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:2d1b7997ca40c3087930cd3d1e1ec6ddc6a41453aee7beed7e37937e9c9abe62",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-31"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact AI Image Combiner",
+      "description": "Write to AI Image Combiner about a result from the tool, a missing feature, a Pro billing question, or a privacy request. Use the message form on this page.",
+      "index": false,
+      "canonical": "/contact/",
+      "navLabel": "Contact AI Image Combiner",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "a6ff6a636aa46b814ec87dc7af446aa051967b5b4e909c71b22f574a1d21e555",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:dc887b770071332de814cbaf470b8cde1263dde6b7f035470507ad4058b8d3bb",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-31"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy — AI Image Combiner",
+      "description": "How AI Image Combiner handles your images and account: the cutout and composite run in your browser, and nothing is uploaded to make them.",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy Policy — AI Image Combiner",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "6016ace60c3039f7f6095c2bbd3abdffda4972a9197287be446450ab7037f1ca",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:497e31a993b8e62bd9d6936974b67094cd45d799d1929d390a3585f8dfa36029",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-31"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Service — AI Image Combiner",
+      "description": "The terms for using AI Image Combiner: what the tool does, how the free tier and the Pro plan work, who owns your composite images, and the limits of our liability.",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "Terms of Service — AI Image Combiner",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "eb8117cbde2f5b739de572741c47f4c6654d0f94bc78c8e00db049e470865eb5",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:969d8380025d89b5d55987df1e9728c4ae6b3fcf37d823cd5a261e987f8eed96",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-31"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Cookie Policy — AI Image Combiner",
+      "description": "Which cookies AI Image Combiner sets, what each one does, and how to clear them. The cutout and composite work needs no cookies at all.",
+      "index": false,
+      "canonical": "/cookies/",
+      "navLabel": "Cookie Policy — AI Image Combiner",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "b877f6cb7efd0e004a384e4ee72436d3bb1c8ba8de4dee564f7218f7a2f09a22",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:940f59c4bbc5f779c1be71d8398b3e0d11b8ae0e3932fd380ca53f0dc8b6be6d",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-31"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Refund and Cancellation Policy — AI Image Combiner",
+      "description": "How to cancel AI Image Combiner Pro, what the 14-day refund covers, and how to ask for one through the contact form.",
+      "index": false,
+      "canonical": "/refund/",
+      "navLabel": "Refund and Cancellation Policy — AI Image Combiner",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "a104f11d714e8f8a1eba72095fd74879418bf6bea0b547d77d0b334c4e396d1f",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:697fe3b36c94df045e65db95fbfb6057b2762c2adbcfe16239c52ba296800ed6",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-31"
+    }
+  ],
+  "nav": [
+    {
+      "label": "Image Combiner",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+    "background": "#d9a227",
+    "surface": "#fffdf6",
+    "text": "#1a1712",
+    "accent": "#1f5b3a",
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "",
+    "navigationModel": "",
+    "heroComposition": "",
+    "radiusFamily": "",
+    "buttonGeometry": "",
+    "surfaceTreatment": "",
+    "backgroundTexture": "",
+    "dataDisplay": "",
+    "iconLanguage": "",
+    "sectionSequence": [
+      "pro-canva",
+      "tool"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "",
+      "",
+      ""
+    ],
+    "typeScale": 1.55,
+    "headingWeight": 700,
+    "headingCase": "none",
+    "contentMeasure": 72,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#d9a227",
+      "surface": "#fffdf6",
+      "text": "#1a1712",
+      "accent": "#1f5b3a",
+      "secondary": "#f3e2b6",
+      "gradient": {
+        "angle": 180,
+        "from": "#c39929",
+        "to": "#a18d2d"
+      },
+      "font": "\"Karla\", \"Segoe UI\", system-ui, sans-serif",
+      "headingFont": "\"Spline Sans\", \"Helvetica Neue\", Arial, sans-serif"
+    },
+    "variantDefaults": {
+      "hero": "",
+      "tool": "",
+      "upload": "",
+      "input": "",
+      "select": "",
+      "slider": "",
+      "primary": "",
+      "secondary": "",
+      "notReady": "",
+      "statusStrip": "",
+      "cards": "",
+      "steps": ""
+    },
+    "aestheticDirection": "",
+    "customDialect": {
+      "space": {
+        "related": 0.95,
+        "group": 1.1,
+        "section": 1.15
+      },
+      "displayFloorBoost": 1,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.9,
+        "distance": 0.9,
+        "ease": "cubic-bezier(0.2,0.7,0.2,1)"
+      }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Your product keeps its pixels.",
+      "lede": "Cut a product out of one photo, drop it on another scene, fix the edge yourself, and download it free."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
+  },
+  "composition": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav",
+          "variant": "常规左中右单行页眉：左端 32px 墨色方标与 'AI Image Combiner' 字标，紧邻按约 28px 词距成",
+          "label": "Site header"
+        },
+        {
+          "type": "group",
+          "variant": "赭黄舞台（#D9A227）自页眉下连续铺到开场短答底部，全程墨字，不画细线、不放图片",
+          "children": [
+            {
+              "type": "hero",
+              "variant": "只渲染一行紧凑 Spline Sans 700 墨字 H1 'AI Image Combiner'，贴内容左缘；上方不放",
+              "label": "Page title",
+              "emphasis": "lead"
+            },
+            {
+              "type": "tool",
+              "variant": "一整块暖白工作台（#FFFDF6、2px #1A1712 边、14px 圆角、22px 内边距）横贯内容宽。到站：两只等",
+              "label": "Combine two images",
+              "capability": "combine-two-images"
+            },
+            {
+              "type": "statusStrip",
+              "variant": "贴工作台底边内侧的一行 role=status 活文本 [data-tool-output]：空闲说还缺什么，运行报阶段",
+              "label": "Workbench status"
+            },
+            {
+              "type": "prose",
+              "variant": "开场短答（data-copy opening）紧贴工作台之下、仍在赭黄场上，行宽 68ch，墨字；其两条冻结动作合并渲染",
+              "label": "Opening short answer",
+              "emphasis": "normal"
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "variant": "暖白说明纸（#FFFDF6）自开场短答下方铺到收尾带，墨字；分组靠浅赭 #F3E2B6 平涂色阶而不是分隔线",
+          "children": [
+            {
+              "type": "cards",
+              "variant": "六条无框题文行两列排布（手机单列）：Spline Sans 700 20px 标题在上、Karla 17px/1.68",
+              "source": "tool",
+              "label": "Using the tool"
+            },
+            {
+              "type": "cards",
+              "variant": "十一条无框题文行两列排布（手机单列），每条 48–64ch，标题在上、段落在下，节间留白大于条目间距",
+              "source": "how-it-works",
+              "label": "How the cutout and the merge work"
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "group",
+                  "span": 7,
+                  "children": [
+                    {
+                      "type": "steps",
+                      "variant": "十二拍有序步骤单列排布：与正文同字号的瓶绿普通数字（不补零、不加圈框），标题在上、段落在下，行宽约 62ch",
+                      "source": "worked-example"
+                    }
+                  ]
+                },
+                {
+                  "type": "group",
+                  "span": 5,
+                  "sticky": true,
+                  "children": [
+                    {
+                      "type": "media",
+                      "variant": "栏宽图版 /images/shadow-offset-diagram.png，10px 圆角、无描边无阴影，图下 14p",
+                      "label": "Shadow direction diagram"
+                    },
+                    {
+                      "type": "media",
+                      "variant": "栏宽图版 /images/mug-on-counter.png，4:3 裁切、10px 圆角、无描边，图下 14px 图",
+                      "label": "Worked example scene"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "cards",
+              "variant": "十四条症状与修法整组落在浅赭 #F3E2B6 色阶块上（14px 圆角），两列排布（手机单列），标题点名症状、一句到两句",
+              "source": "troubleshooting",
+              "label": "When the result looks wrong"
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "group",
+                  "span": 6,
+                  "children": [
+                    {
+                      "type": "cards",
+                      "variant": "两条无框题文行，Pro 与 Free 各自的权益一次说清，末尾一枚通往 /pricing/ 的安静下划线链接",
+                      "source": "free-vs-pro"
+                    }
+                  ]
+                },
+                {
+                  "type": "group",
+                  "span": 6,
+                  "children": [
+                    {
+                      "type": "cards",
+                      "variant": "单条无框题文行，正对上一节共享上缘与标题尺度，正文里保留原文外链",
+                      "source": "comparison"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "faq",
+              "variant": "单列原生 details/summary：问在上答在下，无框无底色无分割线，summary ≥48px、Spline S",
+              "source": "faq",
+              "label": "Questions"
+            },
+            {
+              "type": "actions",
+              "variant": "全页唯一收尾带：墨 #1A1712 平涂块横贯内容宽、14px 圆角，左端一枚三格抖动收边端点；内放一条浅赭 #F3E2",
+              "label": "Back to the tool"
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "variant": "墨底暖白字：左列方标、字标与 footer_note，右列按页脚组合列出全部公开页面；链接用浅赭 #F3E2B6",
+          "label": "Site footer"
+        }
+      ]
+    }
+  },
+  "routeCompositions": {
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav",
+            "variant": "同首页页眉，三个链接成组，右端 Sign in",
+            "label": "Site header"
+          },
+          {
+            "type": "group",
+            "variant": "赭黄舞台（#D9A227），墨字，自页眉下铺到开场段落底部",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "一行紧凑 Spline Sans 700 墨字 H1 'Pricing for AI Image Combiner'，贴",
+                "label": "Page title",
+                "emphasis": "lead"
+              },
+              {
+                "type": "prose",
+                "variant": "开篇段落（谁在用：自己上网卖货的人），行宽 68ch，不写价格与额度",
+                "label": "Who it is for",
+                "emphasis": "normal"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "variant": "暖白说明纸（#FFFDF6）承载定价主体，墨字",
+            "children": [
+              {
+                "type": "cards",
+                "variant": "Plans 组件内并排两张 PlanCard（手机纵排），顶部一个 Monats/Jahres 切换（billing t",
+                "source": "plans",
+                "label": "Plans"
+              },
+              {
+                "type": "table",
+                "variant": "冻结对照表：表头下 2px 墨线，偶行浅赭 #F3E2B6 色阶，无价格与额度行重复，数字 tabular-nums；手",
+                "source": "comparison",
+                "label": "Plan comparison"
+              },
+              {
+                "type": "faq",
+                "variant": "单列原生 details/summary，折叠；账单、改档、取消、退款、发票与付款方式；保留指向 /refund/ 的原",
+                "source": "faq",
+                "label": "Billing questions"
+              },
+              {
+                "type": "actions",
+                "variant": "全页唯一收尾带：墨块横贯内容宽、14px 圆角，一条浅赭下划线链接 'Combine two images free'",
+                "label": "Back to the tool"
+              }
+            ]
+          },
+          {
+            "type": "footer",
+            "variant": "同首页页脚",
+            "label": "Site footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav",
+            "variant": "同首页页眉",
+            "label": "Site header"
+          },
+          {
+            "type": "group",
+            "variant": "赭黄舞台（#D9A227），墨字，只放题名与一句回复时限",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "一行紧凑 Spline Sans 700 墨字 H1 'Contact AI Image Combiner'，贴内容左缘",
+                "label": "Page title",
+                "emphasis": "lead"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "variant": "暖白说明纸（#FFFDF6）：桌面左右两栏（左 6 栏消息表单、右 6 栏说明引导），手机表单排在最前",
+            "children": [
+              {
+                "type": "row",
+                "children": [
+                  {
+                    "type": "group",
+                    "span": 6,
+                    "children": [
+                      {
+                        "type": "cards",
+                        "variant": "四条带标题的题文行，单列；链接（/refund/、/privacy/）保留原文",
+                        "source": "what-to-write-about",
+                        "label": "What to write about"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "group",
+                    "span": 6,
+                    "children": [
+                      {
+                        "type": "cards",
+                        "variant": "三条带标题的题文行，单列，落在浅赭 #F3E2B6 色阶块上",
+                        "source": "what-we-cannot-help-with",
+                        "label": "What we cannot help with"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer",
+            "variant": "同首页页脚",
+            "label": "Site footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav",
+            "variant": "同首页页眉",
+            "label": "Site header"
+          },
+          {
+            "type": "hero",
+            "variant": "一行紧凑 Spline Sans 700 墨字 H1 'Privacy Policy' 置于赭黄横带（不自造页眉高度），",
+            "label": "Page title",
+            "emphasis": "lead"
+          },
+          {
+            "type": "group",
+            "variant": "暖白说明纸，正文 68ch 左对齐，节标题下留白大于段间距",
+            "children": [
+              {
+                "type": "prose",
+                "variant": "节标题 Spline Sans 700 26px，正文 Karla 17px/1.68，行宽 68ch",
+                "source": "what-we-hold",
+                "label": "What we hold"
+              },
+              {
+                "type": "prose",
+                "variant": "同上；保留指向 /cookies/ 的原文链接",
+                "source": "cookies-and-analytics",
+                "label": "Cookies and analytics"
+              },
+              {
+                "type": "prose",
+                "variant": "同上，要点用普通项目符号列表，列表项间留距",
+                "source": "your-rights",
+                "label": "Your rights"
+              },
+              {
+                "type": "prose",
+                "variant": "同组落在浅赭 #F3E2B6 色阶块上，保留指向 /contact/ 的原文链接",
+                "source": "contact",
+                "label": "Contact"
+              }
+            ]
+          },
+          {
+            "type": "footer",
+            "variant": "同首页页脚",
+            "label": "Site footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav",
+            "variant": "同首页页眉",
+            "label": "Site header"
+          },
+          {
+            "type": "hero",
+            "variant": "一行紧凑墨字 H1 'Terms of Service' 置于赭黄横带",
+            "label": "Page title",
+            "emphasis": "lead"
+          },
+          {
+            "type": "group",
+            "variant": "暖白说明纸，正文 68ch",
+            "children": [
+              {
+                "type": "prose",
+                "variant": "节标题 26px、正文 17px/1.68、行宽 68ch",
+                "source": "the-service",
+                "label": "The service"
+              },
+              {
+                "type": "prose",
+                "variant": "同上",
+                "source": "your-content",
+                "label": "Your content"
+              },
+              {
+                "type": "prose",
+                "variant": "同上，要点用项目符号列表",
+                "source": "acceptable-use",
+                "label": "Acceptable use"
+              },
+              {
+                "type": "prose",
+                "variant": "同组落在浅赭 #F3E2B6 色阶块上",
+                "source": "independence",
+                "label": "Independence"
+              },
+              {
+                "type": "prose",
+                "variant": "同上",
+                "source": "liability",
+                "label": "Liability"
+              },
+              {
+                "type": "prose",
+                "variant": "同上",
+                "source": "changes",
+                "label": "Changes"
+              }
+            ]
+          },
+          {
+            "type": "footer",
+            "variant": "同首页页脚",
+            "label": "Site footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav",
+            "variant": "同首页页眉",
+            "label": "Site header"
+          },
+          {
+            "type": "hero",
+            "variant": "一行紧凑墨字 H1 'Cookie Policy' 置于赭黄横带",
+            "label": "Page title",
+            "emphasis": "lead"
+          },
+          {
+            "type": "group",
+            "variant": "暖白说明纸，正文 68ch",
+            "children": [
+              {
+                "type": "prose",
+                "variant": "节标题 26px、正文 17px/1.68；如原文列出 Cookie，用真表格：表头下 2px 墨线、偶行浅赭色阶",
+                "source": "cookies-we-set",
+                "label": "Cookies we set"
+              },
+              {
+                "type": "prose",
+                "variant": "同上，保留原文链接",
+                "source": "turning-them-off",
+                "label": "Turning them off"
+              }
+            ]
+          },
+          {
+            "type": "footer",
+            "variant": "同首页页脚",
+            "label": "Site footer"
+          }
+        ]
+      }
+    },
+    "/refund/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav",
+            "variant": "同首页页眉",
+            "label": "Site header"
+          },
+          {
+            "type": "hero",
+            "variant": "一行紧凑墨字 H1 'Refund and Cancellation Policy' 置于赭黄横带",
+            "label": "Page title",
+            "emphasis": "lead"
+          },
+          {
+            "type": "group",
+            "variant": "暖白说明纸，正文 68ch",
+            "children": [
+              {
+                "type": "prose",
+                "variant": "节标题 26px、正文 17px/1.68，要点用项目符号列表",
+                "source": "cancelling",
+                "label": "Cancelling"
+              },
+              {
+                "type": "prose",
+                "variant": "同组落在浅赭 #F3E2B6 色阶块上，保留指向 /contact/ 的原文链接",
+                "source": "refunds",
+                "label": "Refunds"
+              }
+            ]
+          },
+          {
+            "type": "footer",
+            "variant": "同首页页脚",
+            "label": "Site footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav",
+            "variant": "常规左中右单行页眉：左端 32px 墨色方标与 'AI Image Combiner' 字标，紧邻按约 28px 词距成",
+            "label": "Site header"
+          },
+          {
+            "type": "group",
+            "variant": "赭黄舞台（#D9A227）自页眉下连续铺到开场短答底部，全程墨字，不画细线、不放图片",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "只渲染一行紧凑 Spline Sans 700 墨字 H1 'AI Image Combiner'，贴内容左缘；上方不放",
+                "label": "Page title",
+                "emphasis": "lead"
+              },
+              {
+                "type": "tool",
+                "variant": "一整块暖白工作台（#FFFDF6、2px #1A1712 边、14px 圆角、22px 内边距）横贯内容宽。到站：两只等",
+                "label": "Combine two images",
+                "capability": "combine-two-images"
+              },
+              {
+                "type": "statusStrip",
+                "variant": "贴工作台底边内侧的一行 role=status 活文本 [data-tool-output]：空闲说还缺什么，运行报阶段",
+                "label": "Workbench status"
+              },
+              {
+                "type": "prose",
+                "variant": "开场短答（data-copy opening）紧贴工作台之下、仍在赭黄场上，行宽 68ch，墨字；其两条冻结动作合并渲染",
+                "label": "Opening short answer",
+                "emphasis": "normal"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "variant": "暖白说明纸（#FFFDF6）自开场短答下方铺到收尾带，墨字；分组靠浅赭 #F3E2B6 平涂色阶而不是分隔线",
+            "children": [
+              {
+                "type": "cards",
+                "variant": "六条无框题文行两列排布（手机单列）：Spline Sans 700 20px 标题在上、Karla 17px/1.68",
+                "source": "tool",
+                "label": "Using the tool"
+              },
+              {
+                "type": "cards",
+                "variant": "十一条无框题文行两列排布（手机单列），每条 48–64ch，标题在上、段落在下，节间留白大于条目间距",
+                "source": "how-it-works",
+                "label": "How the cutout and the merge work"
+              },
+              {
+                "type": "row",
+                "children": [
+                  {
+                    "type": "group",
+                    "span": 7,
+                    "children": [
+                      {
+                        "type": "steps",
+                        "variant": "十二拍有序步骤单列排布：与正文同字号的瓶绿普通数字（不补零、不加圈框），标题在上、段落在下，行宽约 62ch",
+                        "source": "worked-example"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "group",
+                    "span": 5,
+                    "sticky": true,
+                    "children": [
+                      {
+                        "type": "media",
+                        "variant": "栏宽图版 /images/shadow-offset-diagram.png，10px 圆角、无描边无阴影，图下 14p",
+                        "label": "Shadow direction diagram"
+                      },
+                      {
+                        "type": "media",
+                        "variant": "栏宽图版 /images/mug-on-counter.png，4:3 裁切、10px 圆角、无描边，图下 14px 图",
+                        "label": "Worked example scene"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "cards",
+                "variant": "十四条症状与修法整组落在浅赭 #F3E2B6 色阶块上（14px 圆角），两列排布（手机单列），标题点名症状、一句到两句",
+                "source": "troubleshooting",
+                "label": "When the result looks wrong"
+              },
+              {
+                "type": "row",
+                "children": [
+                  {
+                    "type": "group",
+                    "span": 6,
+                    "children": [
+                      {
+                        "type": "cards",
+                        "variant": "两条无框题文行，Pro 与 Free 各自的权益一次说清，末尾一枚通往 /pricing/ 的安静下划线链接",
+                        "source": "free-vs-pro"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "group",
+                    "span": 6,
+                    "children": [
+                      {
+                        "type": "cards",
+                        "variant": "单条无框题文行，正对上一节共享上缘与标题尺度，正文里保留原文外链",
+                        "source": "comparison"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "faq",
+                "variant": "单列原生 details/summary：问在上答在下，无框无底色无分割线，summary ≥48px、Spline S",
+                "source": "faq",
+                "label": "Questions"
+              },
+              {
+                "type": "actions",
+                "variant": "全页唯一收尾带：墨 #1A1712 平涂块横贯内容宽、14px 圆角，左端一枚三格抖动收边端点；内放一条浅赭 #F3E2",
+                "label": "Back to the tool"
+              }
+            ]
+          },
+          {
+            "type": "footer",
+            "variant": "墨底暖白字：左列方标、字标与 footer_note，右列按页脚组合列出全部公开页面；链接用浅赭 #F3E2B6",
+            "label": "Site footer"
+          }
+        ]
+      }
+    }
+  },
+  "capabilities": [],
+  "toolSpecs": [
+    {
+      "id": "combine-two-images",
+      "title": "Combine two images in the browser",
+      "jtbd": "In the browser, cut the subject out of image A with an editable mask, place it on image B (drag, scale, rotate, feather, shrink, shadow), and download the composite as JPG or transparent PNG.",
+      "inputs": [
+        {
+          "id": "subject",
+          "kind": "file",
+          "label": "Subject photo",
+          "required": true,
+          "typical": {
+            "kind": "photo",
+            "profile": "one product or portrait photo from a phone or a studio shot, JPEG, PNG or WebP, 1-6 MB, single file up to 25 MB"
+          }
+        },
+        {
+          "id": "background",
+          "kind": "file",
+          "label": "Background image",
+          "required": true,
+          "typical": {
+            "kind": "photo",
+            "profile": "a scene, studio or plain-colour background photo, JPEG, PNG or WebP, 1-6 MB, single file up to 25 MB"
+          }
+        },
+        {
+          "id": "scale",
+          "kind": "number",
+          "label": "Scale"
+        },
+        {
+          "id": "feather",
+          "kind": "number",
+          "label": "Edge feather"
+        },
+        {
+          "id": "shadow-direction",
+          "kind": "number",
+          "label": "Shadow direction"
+        },
+        {
+          "id": "shadow-softness",
+          "kind": "number",
+          "label": "Shadow softness"
+        },
+        {
+          "id": "format",
+          "kind": "select",
+          "label": "Export format",
+          "options": [
+            {
+              "value": "jpg",
+              "label": "JPG"
+            },
+            {
+              "value": "png",
+              "label": "Transparent PNG (Pro)"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "label": "Composite image",
+        "description": "The canvas [data-workbench-canvas] shows the background photo with the subject cut out by the device-side segmentation model, then scaled, rotated and feathered, with a soft drop shadow built from the"
+      },
+      "acceptance": [
+        {
+          "id": "basic-jpg",
+          "given": {
+            "scale": "1",
+            "feather": "4",
+            "shadow-direction": "45",
+            "shadow-softness": "30",
+            "format": "jpg"
+          },
+          "expect": [],
+          "actions": [
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait-for",
+              "target": ".ss-tool",
+              "attr": "data-state",
+              "value": "done",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "expect-canvas-change"
+            },
+            {
+              "do": "download",
+              "target": "Download JPG",
+              "type": "jpg"
+            }
+          ],
+          "files": {
+            "subject": {
+              "name": "subject.png",
+              "mimeType": "image/png",
+              "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+            },
+            "background": {
+              "name": "background.png",
+              "mimeType": "image/png",
+              "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+            }
+          }
+        },
+        {
+          "id": "swap-and-export",
+          "given": {
+            "scale": "0.8",
+            "feather": "2",
+            "shadow-direction": "200",
+            "shadow-softness": "20",
+            "format": "jpg"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Composite"
+            }
+          ],
+          "actions": [
+            {
+              "do": "upload",
+              "target": "subject",
+              "fixture": "image-png"
+            },
+            {
+              "do": "upload",
+              "target": "background",
+              "fixture": "image-png"
+            },
+            {
+              "do": "click",
+              "target": "Swap subject and background"
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-tool-output]",
+              "contains": "Swapped"
+            },
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait-for",
+              "target": ".ss-tool",
+              "attr": "data-state",
+              "value": "done",
+              "timeoutMs": 8000
+            }
+          ]
+        },
+        {
+          "id": "rejects-non-image",
+          "given": {
+            "format": "jpg"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "not an image"
+            }
+          ],
+          "files": {
+            "subject": {
+              "name": "notes.txt",
+              "mimeType": "text/plain",
+              "base64": "aGVsbG8="
+            }
+          },
+          "expectedState": "error"
+        },
+        {
+          "id": "erase-dab",
+          "given": {
+            "scale": "1",
+            "feather": "6",
+            "shadow-direction": "45",
+            "shadow-softness": "30",
+            "format": "jpg"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Composite"
+            }
+          ],
+          "actions": [
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait-for",
+              "target": ".ss-tool",
+              "attr": "data-state",
+              "value": "done",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "click",
+              "target": "Erase"
+            },
+            {
+              "do": "click",
+              "target": "[data-workbench-canvas]"
+            },
+            {
+              "do": "expect-canvas-change"
+            }
+          ],
+          "files": {
+            "subject": {
+              "name": "subject.png",
+              "mimeType": "image/png",
+              "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+            },
+            "background": {
+              "name": "background.png",
+              "mimeType": "image/png",
+              "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+            }
+          }
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Both photos are read into the page's memory and never uploaded; the segmentation model (about 84 MB, cached after the first run) and the mask editor run on the visitor's device. Nothing leaves the bro"
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "In the browser, cut the subject out of image A with an editable mask, place it on image B (drag, scale, rotate, feather, shrink, shadow), and download the composite as JPG or transparent PNG."
+    ],
+    "requiresAuth": true,
+    "requiresBilling": true
+  },
+  "publicSalesAllowed": true,
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
+  "demandSelectionHash": "4a1cefc7c592478af802ae4d377974681174ad64753890c2469cad64079dee86",
+  "assetPlan": [
+    {
+      "path": "/images/mug-on-counter.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "section media",
+      "source": "https://images.pexels.com/photos/18724166/pexels-photo-18724166.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/cup-on-table-18724166/",
+      "license": "pexels-license",
+      "attribution": "Merve via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "worked-example",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "",
+      "shape": ""
+    },
+    {
+      "path": "/images/entities/export-size.svg",
+      "subject": "Export size",
+      "purpose": "",
+      "alt": "Export size",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Export size",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/transparent-png-export.svg",
+      "subject": "Transparent PNG export",
+      "purpose": "",
+      "alt": "Transparent PNG export",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Transparent PNG export",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/batch-same-background-on-many-photos.svg",
+      "subject": "Batch: same background on many photos",
+      "purpose": "",
+      "alt": "Batch: same background on many photos",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Batch: same background on many photos",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/saved-presets.svg",
+      "subject": "Saved presets",
+      "purpose": "",
+      "alt": "Saved presets",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Saved presets",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/watermark-on-the-download.svg",
+      "subject": "Watermark on the download",
+      "purpose": "",
+      "alt": "Watermark on the download",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Watermark on the download",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
+  "recipeCss": ":root{--background:#D9A227;--surface:#FFFDF6;--surface-alt:#F3E2B6;--text:#1A1712;--accent:#1F5B3A;--accent-hover:#17462D;--accent-active:#123A25;--on-accent:#FFFDF6;--line:#7C6C48;--notready:#B9C9BF;--notready-ink:#2E4038;--radius:14px;--radius-control:8px;--font-heading:\"Spline Sans\",\"Helvetica Neue\",Arial,sans-serif;--font-body:\"Karla\",\"Segoe UI\",system-ui,sans-serif}html,body{background:var(--background);color:var(--text);font-family:var(--font-body);line-height:1.68}h1,h2,h3,h4,.ss-title{font-family:var(--font-heading);font-weight:700;letter-spacing:-0.015em;line-height:1.12;text-wrap:balance}p,li,dd{text-wrap:pretty}a{color:var(--accent);text-decoration-thickness:2px;text-underline-offset:3px}a:hover{color:var(--accent-hover)}:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}::selection{background:var(--accent);color:var(--on-accent)}.ss-header{background:var(--background);border-bottom:2px solid var(--text)}.ss-hero{background:var(--background);color:var(--text)}.ss-tool{background:var(--surface);border:2px solid var(--text);border-radius:var(--radius);box-shadow:none}.ss-drop{background:var(--surface-alt);border:2px dashed var(--line);border-radius:10px;transition:background-color 120ms ease,border-color 120ms ease}.ss-drop:hover{border-color:var(--text)}.ss-drop[data-dragover=\"true\"]{border-color:var(--accent);background:#FFF6DD}.ss-primary{background:var(--accent);color:var(--on-accent);border:2px solid var(--accent);border-radius:var(--radius-control);font-family:var(--font-heading);font-weight:700;transition:background-color 120ms ease,border-color 120ms ease}.ss-primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}.ss-primary:active{background:var(--accent-active);border-color:var(--accent-active)}.ss-primary[aria-disabled=\"true\"],.ss-primary:disabled{background:var(--notready);border-color:var(--notready);color:var(--notready-ink);cursor:not-allowed}.ss-secondary{background:var(--surface);color:var(--text);border:2px solid var(--text);border-radius:var(--radius-control);font-weight:700;transition:background-color 120ms ease,border-color 120ms ease}.ss-secondary:hover{background:var(--surface-alt);border-color:var(--accent)}.ss-secondary:active{background:#E7D2A0}.ss-field-control input,.ss-field-control select,.ss-field-control textarea{background:#FFFDF6;border:2px solid var(--line);border-radius:var(--radius-control);color:var(--text);font-family:var(--font-body);accent-color:var(--accent)}.ss-field-control input:hover,.ss-field-control select:hover,.ss-field-control textarea:hover{border-color:var(--text)}.ss-field-control input:focus-visible,.ss-field-control select:focus-visible,.ss-field-control textarea:focus-visible{outline:3px solid var(--accent);outline-offset:1px;border-color:var(--accent)}.ss-field-control select{appearance:none}.ss-field-value,.ss-field-control output{font-variant-numeric:tabular-nums;color:var(--text)}input[type=\"range\"]{accent-color:var(--accent)}th{border-bottom:2px solid var(--text);font-family:var(--font-heading);font-weight:700}tbody tr:nth-child(even){background:var(--surface-alt)}td,th{font-variant-numeric:tabular-nums}details summary{font-family:var(--font-heading);font-weight:700}details{padding-block:4px}.ss-footer{background:var(--text);color:var(--surface)}.ss-footer a{color:var(--surface-alt)}.ss-closing{background:var(--text);color:var(--surface);border-radius:var(--radius)}.ss-closing a{color:var(--surface-alt)}.ss-fig{border-radius:10px;overflow:hidden;border:2px solid var(--surface-alt)}.ss-fig img{display:block}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}",
+  "qualityData": {
+    "cloudUploads": false,
+    "retentionDays": 0,
+    "donation": false
+  },
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+    "executableCapabilityIds": [
+      "combine-two-images"
+    ],
+    "authE2E": true,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Karla:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Spline+Sans:wght@400;700&display=swap"
+  ],
+  "ogImage": "/images/mug-on-counter.png",
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+    {
+      "title": "Tool",
+      "links": [
+        {
+          "label": "Image Combiner",
+          "href": "/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Policies",
+      "links": [
+        {
+          "label": "Privacy Policy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms of Service",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookie Policy",
+          "href": "/cookies/"
+        },
+        {
+          "label": "Refund and Cancellation Policy",
+          "href": "/refund/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "AI Image Combiner is an independent site and is not affiliated with Adobe, Photoroom or Canva. Your photos are cut out and combined in your browser, never uploaded.",
+  "analyticsTags": {
+    "ga4": "G-RY2DDPS7QT",
+    "clarity": "101fciv0o6u",
+    "gtm": "GTM-TJ2RHR7Z",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "aiimagecombiner.dev"
+    }
+  }
+}

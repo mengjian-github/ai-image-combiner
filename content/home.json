@@ -1,0 +1,421 @@
+{
+  "title": "AI Image Combiner — Combine Two Images Free in Your Browser",
+  "description": "Combine a subject or product photo with any background in your browser. Fix edges with a mask brush, adjust the shadow, download free — no signup, no watermark.",
+  "h1": "AI Image Combiner",
+  "heroText": "An AI Image Combiner takes the real subject out of one photo and places it on another: drop in a product shot and a scene, check the cutout, drag and scale it into place, tune the edge and the drop shadow, and download a JPG or a transparent PNG. Nothing is uploaded — the background removal and the merge happen on your device.",
+  "ctas": [
+    {
+      "label": "Combine two images",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Combine with the free tool",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "Tool",
+      "body": "",
+      "items": [
+        {
+          "title": "Add the subject photo",
+          "body": "This is the shot whose subject you want to keep: a product, a person, a plant. Add both files in one go and swap which one is the subject if the order comes out wrong. If the shot has a lot of empty room around the object, crop closer first, because every extra pixel of wall slows the matte down."
+        },
+        {
+          "title": "Add the background",
+          "body": "Any photo or scene the subject should stand on. A background of the same pixel size makes the edge easier to judge, and a calm scene shows a bad edge sooner than a busy one. Open it in another tab first to check where the light comes from and which way a shadow should fall."
+        },
+        {
+          "title": "Let the cutout appear, then move it",
+          "body": "An AI Image Combiner marks the subject with a device-side model and drops it onto the background. Drag to position it and scale it until it sits where the scene suggests. The model runs once per photo: moving or rotating the cutout afterwards does not repeat the cutout."
+        },
+        {
+          "title": "Fix the edge with the mask brush",
+          "body": "Paint back a strap, a handle, a lock of hair the cutout missed, or erase a piece of background it kept. The mask brush works at full view and at zoom. Small strokes beat one long sweep, because every stroke can be undone on its own."
+        },
+        {
+          "title": "Tune shadow, then download",
+          "body": "Set the shadow direction and softness so it matches the light in the scene, then export a JPG for a page that needs no alpha, or a transparent PNG when the image will be placed on another surface. The shadow travels with the PNG, so check it on a colored backdrop before you publish."
+        },
+        {
+          "title": "Start from the sample photo",
+          "body": "Press \\\"Try a sample\\\" and the page loads a prepared subject photo and scene so you can watch the whole cutout, position and shadow pass before touching your own files. The sample photo is a starting point, not a template — replace both images whenever you are ready, and run it again after an update to see what changed."
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "title": "How the cutout and the merge work",
+      "body": "Everything happens in your browser: the model that finds the subject and the canvas that composites the two images both run on your device, so a photo never leaves it.",
+      "items": [
+        {
+          "title": "Where the files go",
+          "body": "Your two images are read into memory and never sent to a server, which is why local processing works on a train or a plane. An AI Image Combiner that runs in a recent desktop browser — Chrome or Edge — handles the model most smoothly. Close a finished tab and the pixels go with it."
+        },
+        {
+          "title": "What background removal does",
+          "body": "A small segmentation model predicts a matte for every pixel — near 1 for the subject, near 0 for the room around it. You get that matte as a starting point, not as gospel. It is a per-pixel guess about what belongs to the subject, and it is wrong wherever a shadow in the original photo looked like part of the product."
+        },
+        {
+          "title": "Where the mask brush comes in",
+          "body": "The model has never seen your product up close. The mask brush paints the matte white to add a strap or a petal, or black to cut away a table edge. One stroke of the brush and the edge is yours again. A brush stroke changes only the pixels under it, so the rest of the cutout stays as the model left it."
+        },
+        {
+          "title": "How the composite is built",
+          "body": "The cutout is one layer over the second image at the chosen scale and position. The edge slider feathers the boundary so hair and card edges lose their hard staircase, and the drop shadow is a soft offset copy of the matte, so it follows the subject's real outline. A shadow painted from the matte can only ever be as accurate as the matte itself."
+        },
+        {
+          "title": "What you leave with",
+          "body": "A single composite image. Export as a JPG when the destination is a listing or a page, or as a transparent PNG when the shop will place it on its own backdrop. No watermark is stamped on either export, and no strip of branding sits in a corner."
+        },
+        {
+          "title": "Why this is not a prompt box",
+          "body": "A generative combiner reads a sentence and paints a new picture from it, so the real product, print or face you started with is redrawn. An AI Image Combiner keeps the cutout pixel for pixel as you photographed it, and changes only its position, its edge and its shadow. That difference matters most when the label text, a serial number or the shape of the item has to stay exactly as it is."
+        },
+        {
+          "title": "What the model is good at and where it stops",
+          "body": "It is accurate on a clear subject against a plain or busy background: a bottle, a shoe, a plant on a table. It struggles with transparent glass, mirror reflections and full skirts against similar colors. Those are the moments the mask brush exists for, which is why the brush belongs in the first screen of an AI Image Combiner rather than in an advanced menu."
+        },
+        {
+          "title": "Photo sizes and how a large one behaves",
+          "body": "A twelve-megapixel phone photo is painful but not impossible: the cutout will be slower, and a brush stroke that looks fine at fit-to-screen can be several pixels wide at 100%. Crop the frame to the object before you start if the photo has a lot of wall around it, and export at a size the destination can show."
+        },
+        {
+          "title": "What the result never does",
+          "body": "It never repaints the subject, never adds objects that were not in either photo, and never changes a color you did not ask it to change. If the composite image comes back with a different label or a softer face than the photo, you are looking at a different kind of tool."
+        },
+        {
+          "title": "What background removal will not handle for you",
+          "body": "A crowded market scene, a pet with long fur and a sneaker against a brick wall: the first pass will be rough on all three. That is expected. The rough matte is where you start, not where you finish; the mask brush and the edge slider do the last part."
+        },
+        {
+          "title": "A practical order of work",
+          "body": "First confirm the subject is whole, then set the scale, then the shadow direction and softness, then the feather, and last the mask brush for the leftover bits. Changing scale or shadow after brushing moves the shadow with the matte, so do the brush work before you commit the edge."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example: a ceramic mug on a kitchen counter",
+      "body": "Take one studio photo of a stoneware mug on a white sweep and one photo of a wooden counter beside a window. Load the mug as the subject photo and the counter as the background, then read the result in this order.",
+      "steps": [
+        {
+          "title": "Check the cutout before you move anything",
+          "body": "The matte should follow the rim and the handle but not the white sweep. If the handle's inner hole is filled in, the mask brush with a smaller size lifts it out; if the white table shows as a smear, brush that back. Zoom to 200% before you judge, and look at the space between the handle and the body first."
+        },
+        {
+          "title": "Sit the mug where the light falls",
+          "body": "Drag the mug so it sits on the counter, not floating. Scale it down until the counter's grain looks the right size against the mug, then nudge it until the base overlaps the counter's shadow line. Use a lower camera angle if the mug looks like it is hovering. This is the step that separates a composite image from a pasted one."
+        },
+        {
+          "title": "Match the scale to the scene",
+          "body": "A mug photographed on a table was shot close to the object; the counter was shot from a few steps back. If the mug fills half the frame it reads as a toy. Pull the cutout smaller until its width is a believable fraction of the counter's plank, then leave it. A counter plank about a hand wide gives you a quick ruler."
+        },
+        {
+          "title": "Set the drop shadow to the window side",
+          "body": "The window is on the left, so the drop shadow falls right and slightly back. Raise the softness to blunt the edge; a hard black shadow is the fastest way to look fake. Check the shadow's angle against the grain of the wood, and pull it closer to the base when the mug looks like it is floating."
+        },
+        {
+          "title": "Correct the edge on a glazed or foil rim",
+          "body": "If the mug has a glazed rim that reads bright, the edge slider's feather adds a thin soft band, which is what the camera would have recorded. Too much feather and the mug looks foggy, so undo and go back a step. A ceramic edge needs less feather than a wool scarf."
+        },
+        {
+          "title": "Export and compare against the two inputs",
+          "body": "Download a JPG for the listing and a transparent PNG for the shop's own template. Open the PNG against a dark background: the rim should be a clean line, and the mug's outer dimension in pixels should be the size you dragged, not the size of the white sweep. Then reopen the composite beside the two originals at the same zoom."
+        },
+        {
+          "title": "The check numbers that tell you it is right",
+          "body": "Compare the mug's silhouette to the studio photo's outline, the base to the counter's shadow line, and the shadow direction to the window. If the rim looks fuzzy at 100% zoom but clean at fit-to-screen, the feather is too wide for a ceramic product. Check the composite's pixel width against the exported size you chose, and confirm the shadow falls to the same side in both exports."
+        },
+        {
+          "title": "Judge the sample photo against your own",
+          "body": "The sample photo is a plain white sweep with one stoneware mug. Your product photo probably has more clutter, so compare how far the sample edge holds against your desk on the very first pass. If the sample runs clean and yours does not, the difference is the background, not the tool."
+        },
+        {
+          "title": "One named preset per backdrop",
+          "body": "When the same counter earns another product, save the placement and the shadow as a preset, then load it before the next photo arrives. A preset stores the background, the position and the shadow, so the next shot starts where the last one finished instead of at the default."
+        },
+        {
+          "title": "A second example: a bottle on the same counter",
+          "body": "Load the glass bottle as the subject and keep the window counter. The matte will go hollow through the glass, so paint its body white first, then place the base on the board. The bottle should cast a softer shadow than the mug; if the shadow looks the same, the softness has not been touched."
+        },
+        {
+          "title": "What changes between the two and what does not",
+          "body": "Only the object, the mask brush work and the shadow softness change from one product to the next. The placement rule, the counter, the light direction and the export settings stay the same. That constancy is what makes a catalog look as if one photographer shot it, and it is what an AI Image Combiner is for."
+        },
+        {
+          "title": "One more pass on a second object",
+          "body": "Repeat the same order with a second item — a folded cloth, a glass bottle, a paper box — before you trust the workflow. Cloth needs a wider feather, glass needs more mask brush work, and a paper box needs almost none. Doing two objects teaches you where the cutout usually slips on your own photos, and the AI Image Combiner behaves the same way every run."
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "title": "When the composite looks wrong",
+      "body": "Most bad results come from a handful of things, and each is fixed in one place.",
+      "items": [
+        {
+          "title": "Hair and fur have a halo",
+          "body": "The boundary has a bright fringe because the background color bleeds in. Feather the edge slightly first; if the halo is a hard ring, the cutout kept some of the old background — erase it with the mask brush at a small size, then re-feather."
+        },
+        {
+          "title": "A shiny or transparent object went hollow",
+          "body": "Glass and foil reflect the room, so the model treats the reflection as background. Paint the missing interior back with the mask brush. The reflection will then render in the composite and read as glass."
+        },
+        {
+          "title": "A stray blob of old background survives",
+          "body": "It is paint residue in the matte. Brush it black over the whole blob, then re-check the shadow — the shadow is built from the matte, so it shrinks with it."
+        },
+        {
+          "title": "The result looks pasted, not shot",
+          "body": "Three gives it away: a shadow that points away from the scene's light, a subject edge as sharp as the camera can record, and a scale where the subject is larger than the scene predicts. Fix all three before re-exporting."
+        },
+        {
+          "title": "The cutout stalls or never appears",
+          "body": "On a very large photo the model may take several seconds, and a first-ever run downloads the model. If the page stops responding, close other heavy tabs and retry; if it still fails, try a photo under a few megapixels and export small first."
+        },
+        {
+          "title": "A saved preset does not fit the new photo",
+          "body": "A preset stores the background, position and shadow you tuned, not the cutout. Its position is relative to the canvas, so a taller or wider subject may need a nudge. Load the preset, then drag once before exporting."
+        },
+        {
+          "title": "The edge has a bright fringe",
+          "body": "On a dark background, a grey or white rim shows against a dark scene. Feather it slightly, then step the edge down if the fringe stays. Fringes come from pixels near the boundary that mixed subject and old background, so erase one row with the mask brush rather than shrinking the whole object."
+        },
+        {
+          "title": "A background pattern bleeds through the subject",
+          "body": "A striped wall or table keeps appearing as ghost lines across a light garment. Brush the matte solid white over the interior. If the model keeps adding the pattern back, load the photo again and paint the whole interior first."
+        },
+        {
+          "title": "The subject has a hole in it",
+          "body": "It happens most with an object held in a hand or sitting inside a frame, where the gap is small. Zoom in, paint the gap white, and leave a tiny margin. A ring or a letter O keeps a real hole only when you paint that hole transparent on purpose."
+        },
+        {
+          "title": "Copy-pasting? No — the file will not load",
+          "body": "An HEIC, a RAW file or an oversized panorama may not open as-is. Save it as a JPG or a PNG first, then drop it again. A screenshot of a product usually works better than the photo it came from, because the edges are already cropped."
+        },
+        {
+          "title": "The shadow looks like a second object",
+          "body": "A hard, dark copy of the silhouette is an edge with almost no feather and a softness dialled back. Raise the softness, shrink the shadow, and place it under the base. If the shadow points to the wrong side, the light in the scene sits elsewhere — move it there."
+        },
+        {
+          "title": "One side of the cutout is clean and the other is not",
+          "body": "The side facing the window gets overexposed and the edge vanishes into the white sweep, so the model loses it. In that case the mask brush has to add the missing side instead of the model. Shade the product more evenly next time you shoot it."
+        },
+        {
+          "title": "The subject is missing after export",
+          "body": "If the downloaded PNG opens empty in another app, that app is flattening transparency onto white and the subject is white, or the viewer is ignoring the alpha channel. Open the file in a browser or against a colored backdrop, then confirm the cutout is there before blaming the export."
+        },
+        {
+          "title": "The page is slow after five or six photos",
+          "body": "Each composite keeps its images in the tab's memory. After several photos on one device, refresh the page and the tool starts clean. The model is cached, so a refresh does not force another download."
+        }
+      ]
+    },
+    {
+      "id": "free-vs-pro",
+      "title": "Free and Pro: what each export gives you",
+      "body": "The free tier is a complete job — cutout, mask brush, shadow and export — and it costs nothing to start. Pro raises the ceiling; nothing free is taken away.",
+      "items": [
+        {
+          "title": "What Free does well",
+          "body": "A single cutout with the mask brush, the edge sliders, the drop shadow and one download. Most one-off jobs — a classified ad, a gift card, a blog header — finish inside the free tier without an account, and the standard export keeps the whole frame with no watermark across it."
+        },
+        {
+          "title": "When it is time to upgrade",
+          "body": "An AI Image Combiner is most useful to a shop that ships a new product photo every week and wants one background across the catalog. That is the work the batch step answers, and it is the upgrade moment shown in the pricing page."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "How this compares with other AI image combiners",
+      "body": "Most results for this query open with a prompt box and redraw both photos as a new one; this page keeps the pixels you gave it and lets you fix the edge yourself.",
+      "items": [
+        {
+          "title": "Canva and other design suites",
+          "body": "Canva and similar design suites offer a background remover inside a whole layout editor, so the cutout lands on a template rather than on your own scene photo. That is a different job. Here the background comes from the visitor's photo, and an AI Image Combiner puts the real pixels on top of it."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Questions this page does not answer elsewhere",
+      "body": "Short answers about browsers, the model, reuse and billing."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do my images leave my device?",
+      "answer": "No. Both photos are read into the browser, and the cutout and the composite are computed there. Nothing is uploaded to a server, and no account is needed to combine the first pair."
+    },
+    {
+      "question": "Why does the first cutout take longer than the next one?",
+      "answer": "The segmentation model has to download the first time you use it, and that download is the slow part. Once it is in the browser cache, later cutouts start almost immediately, so a slow first result is not a sign the tool is broken."
+    },
+    {
+      "question": "Can I reuse a mask I fixed by hand?",
+      "answer": "Not across different photos: a matte is tied to the pixels of one image. The look you built — background, position, shadow — can be saved as a preset on Pro, and reused on the next product photo."
+    },
+    {
+      "question": "Does a transparent PNG keep the shadow?",
+      "answer": "Yes. The shadow sits in the same layer as the cutout and exports with its transparency intact. On a dark page the shadow may look heavy, so check the result there before you publish it."
+    },
+    {
+      "question": "Can I combine two people or add a person to a photo?",
+      "answer": "Not with this tool. It cuts one subject out of one photo and places it on another; it does not select a person, blend faces or generate people. For that job you need a generative editor."
+    },
+    {
+      "question": "Which browsers work best?",
+      "answer": "A recent desktop Chrome or Edge handles the model most smoothly. Safari and Firefox work for smaller images; on a phone the cutout may take longer and the mask brush is fiddly, so export before you go mobile."
+    },
+    {
+      "question": "Can I cancel Pro?",
+      "answer": "Yes. Cancelling stops the next charge and your Pro exports stay available to the end of the paid period. The full terms are on the [refund page](/refund/) and the [pricing page](/pricing/)."
+    },
+    {
+      "question": "How do I ask about an order or a wrong result?",
+      "answer": "Use the message form on the [contact page](/contact/); for a wrong result, include the input you dropped and the result you expected. For what the site stores and for how long, read the [privacy policy](/privacy/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://aiimagecombiner.dev/#app",
+        "name": "AI Image Combiner",
+        "url": "https://aiimagecombiner.dev/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any modern desktop browser",
+        "browserRequirements": "Requires a recent desktop browser such as Chrome or Edge",
+        "description": "Combine a subject or product photo with any background in your browser. Cut the subject out, fix the edge with a mask brush, adjust the drop shadow and download a JPG or a transparent PNG.",
+        "isAccessibleForFree": true,
+        "featureList": [
+          "Background removal in the browser",
+          "Editable mask brush",
+          "Drag, scale and feather the cutout",
+          "Adjustable drop shadow",
+          "JPG and transparent PNG export",
+          "Sample photo and sample scene"
+        ],
+        "offers": {
+          "@type": "AggregateOffer",
+          "priceCurrency": "USD",
+          "lowPrice": "0",
+          "highPrice": "9.99",
+          "offerCount": 2,
+          "offers": [
+            {
+              "@type": "Offer",
+              "name": "Free",
+              "price": "0",
+              "priceCurrency": "USD",
+              "description": "30 composites a month, export up to 1280 px on the long edge, no watermark.",
+              "availability": "https://schema.org/InStock"
+            },
+            {
+              "@type": "Offer",
+              "name": "Pro",
+              "price": "9.99",
+              "priceCurrency": "USD",
+              "description": "300 composites a month, export up to 4000 px on the long edge, batches of up to 50 product photos and 10 saved presets.",
+              "availability": "https://schema.org/InStock",
+              "url": "https://aiimagecombiner.dev/pricing/"
+            }
+          ]
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "AI Image Combiner",
+          "url": "https://aiimagecombiner.dev/"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://aiimagecombiner.dev/#website",
+        "name": "AI Image Combiner",
+        "url": "https://aiimagecombiner.dev/",
+        "publisher": {
+          "@type": "Organization",
+          "name": "AI Image Combiner",
+          "url": "https://aiimagecombiner.dev/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://aiimagecombiner.dev/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do my images leave my device?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Both photos are read into the browser, and the cutout and the composite are computed there. Nothing is uploaded to a server, and no account is needed to combine the first pair."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does the first cutout take longer than the next one?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The segmentation model has to download the first time you use it, and that download is the slow part. Once it is in the browser cache, later cutouts start almost immediately, so a slow first result is not a sign the tool is broken."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I reuse a mask I fixed by hand?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not across different photos: a matte is tied to the pixels of one image. The look you built — background, position, shadow — can be saved as a preset on Pro, and reused on the next product photo."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does a transparent PNG keep the shadow?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The shadow sits in the same layer as the cutout and exports with its transparency intact. On a dark page the shadow may look heavy, so check the result there before you publish it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I combine two people or add a person to a photo?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not with this tool. It cuts one subject out of one photo and places it on another; it does not select a person, blend faces or generate people. For that job you need a generative editor."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which browsers work best?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A recent desktop Chrome or Edge handles the model most smoothly. Safari and Firefox work for smaller images; on a phone the cutout may take longer and the mask brush is fiddly, so export before you go mobile."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I cancel Pro?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Cancelling stops the next charge and your Pro exports stay available to the end of the paid period. The full terms are on the [refund page](/refund/) and the [pricing page](/pricing/)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I ask about an order or a wrong result?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use the message form on the [contact page](/contact/); for a wrong result, include the input you dropped and the result you expected. For what the site stores and for how long, read the [privacy policy](/privacy/)."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
