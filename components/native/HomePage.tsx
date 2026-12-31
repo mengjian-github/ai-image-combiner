@@ -8,7 +8,7 @@ import { uiStringsFor } from "@/lib/ui-strings";
 export function HomePage({ content, config }: NativeRouteProps) {
   const sections = ((content as unknown as { sections?: ContentSection[] }).sections || []) as ContentSection[];
   const faq = (content.faq || []) as { question: string; answer: string }[];
-  const ui = uiStringsFor(config.defaultLanguage || "en");
+  const ui = uiStringsFor(config.language);
 
   return (
     <PageShell config={config} currentPath="/">
@@ -49,7 +49,7 @@ export function HomePage({ content, config }: NativeRouteProps) {
                 <h2 className="ss-section-title" id="faq-title">
                   {section.title}
                 </h2>
-                {section.body ? <p className="ss-body">{section.body}</p> : null}
+                {section.body ? <p className="ss-body">{renderCopy(section.body)}</p> : null}
                 <div className="ss-faq">
                   {faq.map((q, i) => (
                     <details key={i} className="ss-faq-item">
@@ -91,4 +91,22 @@ export function HomePage({ content, config }: NativeRouteProps) {
       </div>
     </PageShell>
   );
+}
+
+
+function renderCopy(value: string) {
+  const text = String(value ?? "");
+  const chunks = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\))/g);
+  return chunks.map((chunk, index) => {
+    const bold = /^\*\*([^*]+)\*\*$/.exec(chunk);
+    if (bold) return <strong key={index}>{bold[1]}</strong>;
+    const link = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(chunk);
+    if (!link) return chunk;
+    const label = link[1];
+    const href = link[2];
+    if (href.startsWith("https://")) {
+      return <a key={index} href={href} data-prose-link="" rel="nofollow noopener" target="_blank">{label}</a>;
+    }
+    return <a key={index} href={href} data-prose-link="">{label}</a>;
+  });
 }

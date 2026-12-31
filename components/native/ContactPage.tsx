@@ -12,7 +12,7 @@ export function ContactPage({ content, config }: NativeRouteProps) {
   const [message, setMessage] = useState("");
   const [status, setStatus] = useState<string>("");
   const [pending, setPending] = useState(false);
-  const ui = uiStringsFor(config.defaultLanguage || "en");
+  const ui = uiStringsFor(config.language);
   const sections = ((content as unknown as { sections?: ContentSection[] }).sections || []) as ContentSection[];
 
   async function submit(e: React.FormEvent) {

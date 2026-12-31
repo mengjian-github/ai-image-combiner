@@ -1,1 +1,8 @@
-{}
+{
+  "/images/mug-on-counter.png": {
+    "src": "/images/derived/share/mug-on-counter.ac49ed88.1200x630.jpg",
+    "width": 1200,
+    "height": 630,
+    "sha": "ac49ed88b09d113bd0bd2965b3591fe9480d38b2f9864febc54ff482be76e080"
+  }
+}
