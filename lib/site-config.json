@@ -45,6 +45,29 @@
       "lastModified": "2026-12-31"
     },
     {
+      "path": "/bulk-background-remover/",
+      "contentKey": "bulk-background-remover",
+      "title": "Bulk Background Remover — Remove Background From Multiple Images in One Batch",
+      "description": "A bulk background remover for product photos shot in one session: check your batch is one job, tune one background, shadow and edge setting on a single photo, then apply it to the whole batch and export every composite.",
+      "index": true,
+      "canonical": "/bulk-background-remover/",
+      "navLabel": "Bulk Remover",
+      "role": "tool",
+      "routeArchetype": "tool",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": false,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [],
+      "requiredActions": [],
+      "copyContractRef": null,
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-31"
+    },
+    {
       "path": "/pricing/",
       "contentKey": "pricing",
       "title": "AI Image Combiner Pricing — Free Tier and Pro Plan",
@@ -1310,6 +1333,10 @@
         {
           "label": "Image Combiner",
           "href": "/"
+        },
+        {
+          "label": "Bulk Background Remover",
+          "href": "/bulk-background-remover/"
         },
         {
           "label": "Pricing",

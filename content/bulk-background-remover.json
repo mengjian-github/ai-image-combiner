@@ -1,0 +1,243 @@
+{
+  "title": "Bulk Background Remover — Remove Background From Multiple Images in One Batch",
+  "description": "A bulk background remover for product photos shot in one session: check your batch is one job, tune one background, shadow and edge setting on a single photo, then apply it to the whole batch and export every composite.",
+  "h1": "Bulk background remover for one batch of product photos",
+  "heroText": "Tune one background, one shadow and one edge setting on a single photo, then apply that exact setup to the rest of the batch and export every composite.",
+  "ctas": [
+    {
+      "label": "Start with one photo",
+      "href": "#tool",
+      "primary": true
+    },
+    {
+      "label": "See plans",
+      "href": "/pricing/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-it-saves",
+      "title": "What bulk background removing actually saves you",
+      "body": "A **bulk background remover** does not remove the background better than a single-photo tool. It removes the same background from many photos under one decision. That is the whole saving: you make the choice once — which scene, which shadow, how soft the edge — and every photo in the batch inherits it.\n\nWhen you **remove background from multiple images** one at a time, the slow part is rarely the cutout itself. It is the three or four adjustments you repeat per photo and the export click that follows, plus the drift that creeps in when photo 19 gets a slightly different edge than photo 2. **Batch background removal** turns those repeated decisions into one pass, and it keeps the whole set visually consistent, which is what a product grid or a listing row actually needs.",
+      "items": [
+        {
+          "title": "One decision instead of one per photo",
+          "body": "Background, shadow direction, shadow softness, edge feather and scale are set once on a trial photo and reused for every image in the batch. A 24-photo set asks for those decisions once, not 24 times."
+        },
+        {
+          "title": "Consistency you can see across the grid",
+          "body": "Products cut by hand one by one drift: a warmer shadow here, a harder edge there. A batch run applies identical settings, so the row of thumbnails reads as one catalogue instead of 24 separate edits."
+        },
+        {
+          "title": "The trial photo is the proof",
+          "body": "You do not upload a folder on faith. You finish the look on one photo, check the edge against the product's own outline, and only then commit the same settings to the rest of the batch."
+        },
+        {
+          "title": "Reframing is a setting, not a re-shoot",
+          "body": "If a product sits too small or too large in the frame on the trial photo, the scale setting fixes it for all of them. The same goes for a shadow that reads too heavy under an object sitting on a shelf."
+        }
+      ],
+      "table": {
+        "caption": "The same batch done two ways",
+        "columns": [
+          "Step",
+          "One photo at a time",
+          "As one batch"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Pick the background scene",
+              "Re-pick for every photo",
+              "Picked once for the batch"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Set shadow direction and softness",
+              "Repeated per photo",
+              "Set once on the trial photo"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Set edge feather and subject scale",
+              "Repeated per photo",
+              "Inherited by every photo"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Export the composites",
+              "One download at a time",
+              "One download per finished photo, listed together"
+            ],
+            "status": "working"
+          }
+        ]
+      }
+    },
+    {
+      "id": "batch-check",
+      "title": "Check your batch is actually one job before uploading",
+      "body": "This is the step most bulk background remover pages skip. A batch only works when every photo in it would accept the same setting. Before you upload anything, look at the folder and ask three questions: is the light the same, is the framing the same, and is the subject edge the same kind of edge. If two photos in a set disagree on any of those, they are two batches, not one.\n\nNone of this needs software. Scroll through the thumbnails in your file browser for a minute, sort into groups that match, and process one group at a time. Sorting first is faster than fixing odd photos out afterwards.",
+      "steps": [
+        {
+          "title": "Same light",
+          "body": "Check colour temperature and shadow direction across the set. A photo shot near a window and the next one under a warm lamp will take the same background scene very differently, and the composited shadows will point the wrong way on one of them. Pull off the outliers and treat them as their own small batch."
+        },
+        {
+          "title": "Same framing",
+          "body": "Check the camera distance and angle. If one product fills half the frame and the next fills a third, one scale setting cannot land both at the same visual weight. Either re-shoot the odd one closer or split it into its own batch with its own scale setting."
+        },
+        {
+          "title": "Same subject edge",
+          "body": "Check what the cutout has to separate: a clean hard edge against plain surface cuts cleanly, while hair, fur, glass, mesh or a busy backdrop needs a closer look. Keep tricky edges in a separate batch so you can inspect their trial photo and adjust feather before the rest go through."
+        },
+        {
+          "title": "Same background you want removed",
+          "body": "Photos where the old background is similar everywhere are the easiest batch. A mixed set — some on a white sweep, some on a wooden table — still works if the subjects have clean edges, but expect to inspect the trial more carefully and split anything that looks wrong."
+        }
+      ],
+      "table": {
+        "caption": "Batch checklist before uploading",
+        "columns": [
+          "Check",
+          "Fits one batch",
+          "Split out and treat separately"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Light and shadow direction",
+              "Consistent across the set",
+              "Mixed daylight and tungsten, or shadows pointing several ways"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Framing and camera distance",
+              "Products similar relative size",
+              "One close-up among wide shots"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Subject edge type",
+              "Clean solid outlines",
+              "Hair, fur, glass, mesh, motion blur"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Old background",
+              "Similar surface throughout",
+              "Very different backgrounds mixed together"
+            ],
+            "status": "working"
+          }
+        ]
+      }
+    },
+    {
+      "id": "run-it",
+      "title": "Run it: choose one background, one shadow and one edge setting, then apply to the batch",
+      "body": "The tool at the top of this page runs on your own device. Step 1 is a single trial photo where you settle the look with the full editor: background image, shadow direction, shadow softness, edge feather and export format. Step 2 is the batch panel, which takes one background file and a group of subject photos and applies the same settings to every one of them. Nothing is uploaded to a server; the cutouts and composites are built in your browser.",
+      "items": [
+        {
+          "title": "1. Finish the look on one photo",
+          "body": "Use the trial editor with the background you want to keep or swap in, and the product photo that best represents the batch. Adjust shadow direction and softness, set edge feather until the outline sits cleanly on the new scene, and scale the subject until it fills the frame the way your listing expects. Download it and check it at full size."
+        },
+        {
+          "title": "2. Copy the numbers, not the guesswork",
+          "body": "Note the settings you settled on: scale, feather, shadow direction and shadow softness. Those are the exact values the batch panel uses, so the rest of the batch looks like the trial photo rather than like a second guess."
+        },
+        {
+          "title": "3. Upload one background and the whole subject group",
+          "body": "In the batch panel add a single background image, then select the whole group of subject photos in one picker or one drop. They are listed in order with a thumbnail each so you can check the group before running, and any photo can be removed from the list if it does not belong."
+        },
+        {
+          "title": "4. Apply to the batch and export",
+          "body": "Press apply and the tool cuts out, composes and queues each photo with the same background, shadow and edge settings. Results appear in the list with the photo's name, its output size and a download for each composite, so you can take them off the page in the order they finished."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "Worked example: five mugs from a kitchen counter",
+      "body": "A seller photographs five glazed mugs in one sitting on the same kitchen counter, same afternoon light, same camera distance. The goal is to keep the counter as the scene but remove the edge clutter that crept into the frame and give all five the same soft shadow.\n\nBefore uploading, the batch check passes: one light, one framing, one clean ceramic edge, one consistent background. That is genuinely one job.\n\nThe trial photo is the blue mug. With the counter photo loaded as the background, the mug is cut out at a feather of 6, scaled to 1 so it sits at natural weight in the frame, with the shadow at 45 degrees and softness 30 so it falls down and to the right, matching the window light. The edge sits cleanly on the counter and the shadow reads as if it were in the original shot. Those four numbers are now fixed for the set.\n\nIn the batch panel, the same counter image is the background, and the remaining four mug photos are added in one selection. Applying the batch reproduces the blue mug's result on the green, white, grey and black mugs, and each composite is listed with its download.",
+      "steps": [
+        {
+          "title": "Trial: blue mug, feather 6, scale 1, shadow 45° at softness 30",
+          "body": "Check the outline against the counter and the shadow against the light direction in the original shots."
+        },
+        {
+          "title": "Batch: one background, five subject photos, same four settings",
+          "body": "Every mug is cut from its own photo and placed on the same counter with the same shadow, so the row of listings looks shot in one session."
+        },
+        {
+          "title": "Export: one composite per mug",
+          "body": "Download each finished composite directly from the result list; the export size is the background's size capped at the tool's long-edge limit."
+        }
+      ],
+      "image": {
+        "src": "/images/mug-on-counter.png",
+        "alt": "A glazed mug on a kitchen counter from the five-mug example batch",
+        "caption": "The kind of single-light, single-surface photo that makes a clean batch: one counter, one light, one clean subject edge.",
+        "credit": "Merve via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/18724166/",
+        "fit": "cover"
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Bulk background remover questions",
+      "body": "Short answers to what sellers ask before running a whole folder through a **bulk background remover online**."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How many photos can I process in one batch?",
+      "answer": "The free plan runs one photo at a time with the full trial editor, so you can perfect the look and download a single composite. Pro adds the batch panel: one background and one settings set applied to up to 50 photos per batch, with 300 composites a month, saved presets for recurring setups, and transparent PNG export up to a 4000 px long edge. See [plans and prices](/pricing/)."
+    },
+    {
+      "question": "Do I need to upload the same background image for every product?",
+      "answer": "No. The batch panel takes one background image for the whole run and composites every subject photo onto it with the same shadow and edge settings. That is what keeps a product grid visually consistent."
+    },
+    {
+      "question": "Can I mass remove background from photos shot in different lighting?",
+      "answer": "You can, but check the result. A batch with mixed light applies one shadow direction to all of them, which will look wrong on the photos where the original light came from the other side. Sorting into same-light groups first gives a cleaner result."
+    },
+    {
+      "question": "Is the batch processed on a server?",
+      "answer": "No. The cutout and composite are built in your browser on your own device, so the photos stay on your computer. Only the page and your plan status are fetched from the site."
+    },
+    {
+      "question": "What if one photo in the batch has a tricky edge?",
+      "answer": "Pull it out of the batch. Hair, fur, glass and mesh subjects behave better in their own small run where you can inspect the trial photo and raise the feather before applying the settings to the rest."
+    },
+    {
+      "question": "Can I cancel or change my plan?",
+      "answer": "Yes. Sign in and open your account area to manage or cancel the subscription; the [pricing page](/pricing/) lists what each plan includes."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Bulk Background Remover",
+    "applicationCategory": "DesignApplication",
+    "operatingSystem": "Web browser",
+    "description": "Remove the background from a batch of product photos with one background, one shadow and one edge setting.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+}
