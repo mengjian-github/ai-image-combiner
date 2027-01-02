@@ -92,17 +92,29 @@ async function sessionOwner(request, env) {
   const cookies = parseCookies(request);
   const token = cookies.shipsite_session;
   if (!token) return null;
-  try {
-    const bytes = new TextEncoder().encode(token);
-    const hashBuf = await crypto.subtle.digest("SHA-256", bytes);
-    const hash = [...new Uint8Array(hashBuf)].map((b) => b.toString(16).padStart(2, "0")).join("");
-    const row = await env.DB.prepare("SELECT user_sub, expires_at FROM sessions WHERE token_hash=?").bind(hash).first();
-    if (!row || !row.user_sub) return null;
-    if (row.expires_at && new Date(row.expires_at).getTime() < Date.now()) return null;
-    return { id: "u:" + row.user_sub, sub: row.user_sub };
-  } catch {
-    return null;
+  const bytes = new TextEncoder().encode(token);
+  const hashBuf = await crypto.subtle.digest("SHA-256", bytes);
+  const hash = [...new Uint8Array(hashBuf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+  const now = Date.now();
+  // The platform auth module writes shipsite_sessions; the site's own Google
+  // flow wrote the legacy `sessions`. Look each up on its own so a missing
+  // table never hides a valid session in the other.
+  for (const table of ["shipsite_sessions", "sessions"]) {
+    try {
+      const row = await env.DB.prepare(`SELECT user_sub, user_email, expires_at FROM ${table} WHERE token_hash=?`)
+        .bind(hash).first();
+      if (!row || !row.user_sub) continue;
+      if (row.expires_at != null && row.expires_at !== "") {
+        let exp;
+        if (typeof row.expires_at === "number") exp = row.expires_at < 1e12 ? row.expires_at * 1000 : row.expires_at;
+        else if (/^\d+$/.test(String(row.expires_at))) { const n = Number(row.expires_at); exp = n < 1e12 ? n * 1000 : n; }
+        else exp = new Date(row.expires_at).getTime();
+        if (Number.isFinite(exp) && exp <= now) continue;
+      }
+      return { id: "u:" + row.user_sub, sub: row.user_sub, email: row.user_email || null };
+    } catch {}
   }
+  return null;
 }
 
 async function ownerFor(request, env) {
@@ -352,6 +364,9 @@ async function handlePresets(request, env) {
 function limitShape(plan) {
   return {
     composites_per_month: plan.limits.compositesPerMonth,
+    export_max_long_edge_px: plan.limits.exportPx,
+    batch_images_per_batch: plan.limits.batch,
+    saved_presets: plan.limits.presets,
     export_long_edge: plan.limits.exportPx,
     batch_size: plan.limits.batch,
     presets: plan.limits.presets,
@@ -360,20 +375,26 @@ function limitShape(plan) {
 
 async function handlePayPlan(request, env) {
   let tier = "free";
-  if (env.DB) {
+  // Cookie-free visitors get only the free plan and its public limits; paid
+  // tiers are only named for a verified session.
+  const hasSessionCookie = Boolean(cookieValue(request, "shipsite_session"));
+  if (env.DB && hasSessionCookie) {
     try {
-      const owner = await ownerFor(request, env);
-      tier = (await getPlanFor(owner.id, env)).tier;
+      const session = await sessionOwner(request, env);
+      if (session) tier = (await getPlanFor(session.id, env)).tier;
     } catch {}
   }
   const plan = PLANS[tier] || PLANS.free;
+  const plans = {};
+  for (const [id, p] of Object.entries(PLANS)) {
+    if (id === "free" || id === tier) {
+      plans[id] = { limits: limitShape(p), period: p.period, price_cents: p.priceCents };
+    }
+  }
   return json({
     tier,
     limits: limitShape(plan),
-    plans: Object.values(PLANS).map((p) => ({
-      ...p,
-      limits: { ...p.limits, ...limitShape(p) },
-    })),
+    plans,
     offer: {
       id: "pro-intro",
       tierId: "pro",
@@ -395,6 +416,10 @@ async function handleCheckout(request, env) {
     return new Response(null, { status: 303, headers: { Location: target.toString(), "Cache-Control": "no-store" } });
   };
   if (!plan || plan.priceCents <= 0) return redirectUnavailable("unknown_plan");
+  const requestedInterval = url.searchParams.get("interval") || url.searchParams.get("period");
+  if (requestedInterval && requestedInterval !== plan.period) return redirectUnavailable("wrong_interval");
+  const priceId = planId === "pro" ? env.STRIPE_PRICE_PRO : env.STRIPE_PRICE_PRO_ANNUAL;
+  if (!priceId) return redirectUnavailable("missing_price");
   const status = payStatus(env);
   if (!status.keysBound) {
     const accept = request.headers.get("accept") || "";
@@ -432,18 +457,11 @@ async function handleCheckout(request, env) {
     "subscription_data[metadata][order_id]": orderId,
     "subscription_data[metadata][shipsite_project_id]": env.SHIPSITE_PROJECT_ID || "",
     "subscription_data[metadata][shipsite_tier_id]": planId,
+    "payment_intent_data[metadata][order_id]": orderId,
+    "payment_intent_data[metadata][shipsite_project_id]": env.SHIPSITE_PROJECT_ID || "",
+    "payment_intent_data[metadata][shipsite_tier_id]": planId,
   };
-  const priceId = planId === "pro" ? env.STRIPE_PRICE_PRO : env.STRIPE_PRICE_PRO_ANNUAL;
-  if (priceId) {
-    params["line_items[0][price]"] = priceId;
-  } else {
-    params["line_items[0][price_data][currency]"] = "usd";
-    params["line_items[0][price_data][unit_amount]"] = String(plan.priceCents);
-    params["line_items[0][price_data][recurring][interval]"] = plan.period;
-    params["line_items[0][price_data][product_data][name]"] = "AI Image Combiner " + plan.name;
-    params["line_items[0][price_data][product_data][metadata][shipsite_project_id]"] = env.SHIPSITE_PROJECT_ID || "";
-    params["line_items[0][price_data][product_data][metadata][shipsite_tier_id]"] = planId;
-  }
+  params["line_items[0][price]"] = priceId;
   if (plan.introPriceCents && env.STRIPE_INTRO_PROMO && planId === "pro") {
     const promo = env.STRIPE_INTRO_PROMO;
     if (/^promo_/.test(promo)) params["discounts[0][promotion_code]"] = promo;
@@ -504,54 +522,118 @@ async function handlePayWebhook(request, env) {
   if (!valid) return json({ error: "invalid_signature" }, 400);
   let event;
   try { event = JSON.parse(raw); } catch { return json({ error: "invalid_json" }, 400); }
-  return fulfillStripeEvent(event, env);
+  try {
+    return await fulfillStripeEvent(event, env);
+  } catch {
+    return json({ ok: false, error: "fulfillment_failed" }, 500);
+  }
+}
+
+// Shared by POST /api/pay/webhook and the platform relay mount. Receives an
+// ALREADY VERIFIED Stripe event; never verifies signatures here.
+async function rememberStripeEvent(env, eventKey, kind) {
+  await env.DB.prepare("INSERT OR IGNORE INTO ship_events_dedupe (event_key, kind, created_at) VALUES (?,?,?)")
+    .bind(eventKey, kind, new Date().toISOString()).run();
+}
+
+async function seenStripeEvent(env, eventKey) {
+  const row = await env.DB.prepare("SELECT event_key FROM ship_events_dedupe WHERE event_key=?").bind(eventKey).first();
+  return Boolean(row);
 }
 
 // Shared by POST /api/pay/webhook and the platform relay mount. Receives an
 // ALREADY VERIFIED Stripe event; never verifies signatures here.
 export async function fulfillStripeEvent(event, env) {
   const obj = event?.data?.object || {};
-  const eventKey = `${event?.id || ""}:${event?.type || ""}:${obj?.id || ""}`;
+  const type = event?.type || "";
+  const refundId = obj?.refunds?.data?.[0]?.id || obj?.refund || "";
+  const eventKey = `${event?.id || ""}:${type}:${obj?.id || ""}${type === "charge.refunded" ? ":" + refundId : ""}`;
   // Only events tagged for this project may grant anything.
   if (obj.metadata?.shipsite_project_id && env.SHIPSITE_PROJECT_ID && obj.metadata.shipsite_project_id !== env.SHIPSITE_PROJECT_ID) {
     return json({ received: true, ignored: "project_mismatch" });
   }
-  if (event.type === "checkout.session.completed" || event.type === "invoice.paid") {
-    const session = event.type === "checkout.session.completed" ? obj : null;
-    const orderId = session?.client_reference_id || session?.metadata?.order_id || obj?.metadata?.order_id;
-    const ref = session?.id || obj.subscription || obj.id || "";
-    if (session && session.payment_status && session.payment_status !== "paid") return json({ received: true, pending: true });
-    if (orderId && env.DB) {
-      const order = await env.DB.prepare("SELECT * FROM ship_orders WHERE id=?").bind(orderId).first();
-      if (!order) return json({ received: true, ignored: "unknown_order" });
-      if (order.tier !== (session?.metadata?.shipsite_tier_id || order.tier)) return json({ received: true, ignored: "tier_mismatch" });
-      if (session?.amount_total != null && order.amount_cents != null && session.amount_total < order.amount_cents) {
-        return json({ received: true, ignored: "amount_mismatch" });
-      }
-      try {
-        await env.DB.prepare("INSERT OR IGNORE INTO ship_events_dedupe (event_key, kind, created_at) VALUES (?,?,?)")
-          .bind(eventKey, event.type, new Date().toISOString()).run();
-      } catch {}
-      await grantEntitlement(env, { orderId, owner: order.owner, tier: order.tier, providerRef: ref });
+  if (type === "checkout.session.completed" || type === "checkout.session.async_payment_succeeded") {
+    const session = obj;
+    // An unpaid (async) session stays pending: only payment_status=paid grants.
+    if (session.payment_status !== "paid") return json({ received: true, pending: true });
+    const orderId = session.client_reference_id || session.metadata?.order_id;
+    if (!orderId) return json({ received: true, ignored: "missing_order" });
+    if (!env.DB) throw new Error("db_missing");
+    const order = await env.DB.prepare("SELECT * FROM ship_orders WHERE id=?").bind(orderId).first();
+    if (!order) return json({ received: true, ignored: "unknown_order" });
+    if (session.metadata?.shipsite_tier_id && session.metadata.shipsite_tier_id !== order.tier) {
+      return json({ received: true, ignored: "tier_mismatch" });
     }
+    if (session.metadata?.shipsite_project_id && order.project && session.metadata.shipsite_project_id !== order.project) {
+      return json({ received: true, ignored: "project_mismatch" });
+    }
+    if (session.amount_total != null && order.amount_cents != null && session.amount_total < order.amount_cents) {
+      return json({ received: true, ignored: "amount_mismatch" });
+    }
+    if (session.currency && order.currency && String(session.currency).toLowerCase() !== String(order.currency).toLowerCase()) {
+      return json({ received: true, ignored: "currency_mismatch" });
+    }
+    if (await seenStripeEvent(env, eventKey)) return json({ received: true, duplicate: true });
+    // Business-effect dedupe: the order was already granted by another event
+    // (completed vs async_payment_succeeded, or the return page).
+    if (order.status === "paid") {
+      await rememberStripeEvent(env, eventKey, type);
+      return json({ received: true, duplicate: true });
+    }
+    const ref = session.id || session.subscription || "";
+    await grantEntitlement(env, { orderId, owner: order.owner, tier: order.tier, providerRef: ref });
+    await rememberStripeEvent(env, eventKey, type);
     return json({ received: true });
   }
-  if (event.type === "customer.subscription.deleted" || event.type === "charge.refunded") {
-    try {
-      await env.DB.prepare("INSERT OR IGNORE INTO ship_events_dedupe (event_key, kind, created_at) VALUES (?,?,?)")
-        .bind(eventKey, event.type, new Date().toISOString()).run();
-    } catch {}
-    if (env.DB) {
-      const ownerTag = obj.metadata?.owner || obj.customer;
-      if (event.type === "customer.subscription.deleted" && ownerTag) {
-        await env.DB.prepare("UPDATE ship_entitlements SET status='cancelled', updated_at=? WHERE owner=?")
-          .bind(new Date().toISOString(), ownerTag).run();
+  if (type === "invoice.paid") {
+    const orderId = obj?.metadata?.order_id;
+    if (!orderId) return json({ received: true, ignored: true });
+    if (!env.DB) throw new Error("db_missing");
+    const order = await env.DB.prepare("SELECT * FROM ship_orders WHERE id=?").bind(orderId).first();
+    if (!order) return json({ received: true, ignored: "unknown_order" });
+    if (await seenStripeEvent(env, eventKey)) return json({ received: true, duplicate: true });
+    if (order.status === "paid") {
+      await rememberStripeEvent(env, eventKey, type);
+      return json({ received: true, duplicate: true });
+    }
+    await grantEntitlement(env, { orderId, owner: order.owner, tier: order.tier, providerRef: obj.subscription || obj.id || "" });
+    await rememberStripeEvent(env, eventKey, type);
+    return json({ received: true });
+  }
+  if (type === "customer.subscription.deleted" || type === "charge.refunded") {
+    if (!env.DB) throw new Error("db_missing");
+    if (await seenStripeEvent(env, eventKey)) return json({ received: true, duplicate: true });
+    const now = new Date().toISOString();
+    if (type === "customer.subscription.deleted") {
+      let ownerTag = obj.metadata?.owner || null;
+      const orderId = obj.metadata?.order_id;
+      if (!ownerTag && orderId) {
+        const o = await env.DB.prepare("SELECT owner FROM ship_orders WHERE id=?").bind(orderId).first();
+        if (o?.owner) ownerTag = o.owner;
       }
-      if (event.type === "charge.refunded" && obj.id) {
-        await env.DB.prepare("UPDATE ship_entitlements SET status='refunded', updated_at=? WHERE provider_ref IN (SELECT provider_ref FROM ship_orders WHERE provider_ref=?)")
-          .bind(new Date().toISOString(), obj.id).run();
+      if (!ownerTag && obj.customer) ownerTag = obj.customer;
+      if (ownerTag) {
+        await env.DB.prepare("UPDATE ship_entitlements SET status='cancelled', updated_at=? WHERE owner=?")
+          .bind(now, ownerTag).run();
       }
     }
+    if (type === "charge.refunded") {
+      const orderId = obj.metadata?.order_id;
+      if (orderId) {
+        const o = await env.DB.prepare("SELECT owner, provider_ref FROM ship_orders WHERE id=?").bind(orderId).first();
+        if (o) {
+          await env.DB.prepare("UPDATE ship_entitlements SET status='refunded', updated_at=? WHERE owner=? OR provider_ref=?")
+            .bind(now, o.owner || "", o.provider_ref || "").run();
+        } else {
+          await env.DB.prepare("UPDATE ship_entitlements SET status='refunded', updated_at=? WHERE provider_ref=?")
+            .bind(now, obj.id || "").run();
+        }
+      } else if (obj.id || obj.payment_intent) {
+        await env.DB.prepare("UPDATE ship_entitlements SET status='refunded', updated_at=? WHERE provider_ref IN (SELECT provider_ref FROM ship_orders WHERE provider_ref=? OR provider_ref=?)")
+          .bind(now, obj.id || "", obj.payment_intent || "").run();
+      }
+    }
+    await rememberStripeEvent(env, eventKey, type);
     return json({ received: true });
   }
   return json({ received: true, ignored: true });
@@ -563,6 +645,79 @@ async function handlePayPortal(request, env) {
   }
   const origin = originOf(request, env);
   return new Response(null, { status: 303, headers: { Location: `${origin}/contact/`, "Cache-Control": "no-store" } });
+}
+
+function cookieValue(request, name) {
+  const header = request.headers.get("Cookie") || "";
+  for (const part of header.split(";")) {
+    const idx = part.indexOf("=");
+    if (idx > -1 && part.slice(0, idx).trim() === name) return decodeURIComponent(part.slice(idx + 1).trim());
+  }
+  return null;
+}
+
+function wantsBrowserNavigation(request) {
+  return (request.headers.get("Accept") || "").includes("text/html") || request.headers.get("Sec-Fetch-Dest") === "document";
+}
+
+async function handleAuthMe(request, env) {
+  const session = await sessionOwner(request, env);
+  if (!session) return json({ signedIn: false }, 401);
+  let plan = "free";
+  let subscription = false;
+  try {
+    const ent = await env.DB.prepare("SELECT tier, status FROM ship_entitlements WHERE owner=? AND status='active' ORDER BY updated_at DESC LIMIT 1")
+      .bind(session.id).first();
+    if (ent?.tier) { plan = ent.tier; subscription = true; }
+  } catch {}
+  let name = null;
+  let picture = null;
+  for (const table of ["shipsite_bridge_identities", "shipsite_auth_identities"]) {
+    try {
+      const id = await env.DB.prepare(`SELECT name, picture FROM ${table} WHERE sub=?`)
+        .bind(session.sub).first();
+      if (id) { name = id.name || name; picture = id.picture || picture; }
+      if (name || picture) break;
+    } catch {}
+  }
+  if (!name && session.email) name = session.email.split("@")[0];
+  return json({
+    signedIn: true,
+    user: { email: session.email, name, picture },
+    plan,
+    subscription,
+  });
+}
+
+async function handleAuthLogout(request, env) {
+  try {
+    const token = cookieValue(request, "shipsite_session");
+    if (token && env.DB) {
+      const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(token));
+      const hash = [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
+      for (const table of ["shipsite_sessions", "sessions"]) {
+        try { await env.DB.prepare(`DELETE FROM ${table} WHERE token_hash=?`).bind(hash).run(); } catch {}
+      }
+    }
+  } catch {}
+  const cleared = [
+    "shipsite_session=; Path=/; Max-Age=0; HttpOnly; SameSite=Lax; Secure",
+    "shipsite_session_hint=; Path=/; Max-Age=0; SameSite=Lax; Secure",
+  ].join(", ");
+  if (wantsBrowserNavigation(request)) {
+    return new Response(null, { status: 303, headers: { Location: "/", "Set-Cookie": cleared, "Cache-Control": "no-store" } });
+  }
+  return json({ ok: true }, 200, { "Set-Cookie": cleared });
+}
+
+// The site has no direct Google OAuth client; sign-in runs through the
+// platform's broker (handleShipsiteAuth, mounted first in worker.mjs). When
+// no provider is bound, these fallbacks answer honestly instead of dead links.
+function googleNotConfigured(request, env) {
+  if (wantsBrowserNavigation(request)) {
+    return new Response(null, { status: 302, headers: { Location: "/?sign_in=google_auth_not_configured", "Cache-Control": "no-store" } });
+  }
+  return json({ error: "google_auth_not_configured" }, 409);
 }
 
 async function handleEvents(request, env) {
@@ -584,6 +739,10 @@ export async function handleApi(request, env) {
   let pathname = "/";
   try { pathname = new URL(request.url).pathname.replace(/\/+$/, "") || "/"; } catch { return null; }
   if (!pathname.startsWith("/api/")) return null;
+  if (pathname === "/api/auth/me") return handleAuthMe(request, env);
+  if (pathname === "/api/auth/logout") return handleAuthLogout(request, env);
+  if (pathname === "/api/auth/google/start") return googleNotConfigured(request);
+  if (pathname === "/api/auth/google/callback") return googleNotConfigured(request);
   if (pathname === "/api/auth/config") return json({ sign_in_ready: false, email_link_ready: false });
   if (pathname === "/api/contact" || pathname === "/api/_site/contact") return handleContact(request, env);
   if (pathname === "/api/_site/events") return handleEvents(request, env);
