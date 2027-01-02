@@ -1,4 +1,5 @@
 // AI Image Combiner backend API. Mounted from worker.mjs before static assets.
+import { fulfillStripeEvent } from "./fulfill.mjs";
 // Honest states: when payment keys are not bound, checkout answers a human page
 // and /api/pay/status reports ready:false.
 
@@ -87,29 +88,286 @@ function visitorId(request) {
   };
 }
 
+async function sha256Hex(value) {
+  const bytes = new TextEncoder().encode(value);
+  const hashBuf = await crypto.subtle.digest("SHA-256", bytes);
+  return [...new Uint8Array(hashBuf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
 async function sessionOwner(request, env) {
   if (!env.DB) return null;
   const cookies = parseCookies(request);
   const token = cookies.shipsite_session;
   if (!token) return null;
   try {
-    const bytes = new TextEncoder().encode(token);
-    const hashBuf = await crypto.subtle.digest("SHA-256", bytes);
-    const hash = [...new Uint8Array(hashBuf)].map((b) => b.toString(16).padStart(2, "0")).join("");
-    const row = await env.DB.prepare("SELECT user_sub, expires_at FROM sessions WHERE token_hash=?").bind(hash).first();
+    const hash = await sha256Hex(token);
+    let row = null;
+    try {
+      row = await env.DB.prepare(
+        "SELECT user_sub, user_email, user_name, user_picture, expires_at FROM shipsite_sessions WHERE token_hash=?",
+      ).bind(hash).first();
+    } catch {}
+    if (!row) {
+      try {
+        row = await env.DB.prepare("SELECT user_sub, user_email, expires_at FROM sessions WHERE token_hash=?").bind(hash).first();
+      } catch {}
+    }
     if (!row || !row.user_sub) return null;
     if (row.expires_at && new Date(row.expires_at).getTime() < Date.now()) return null;
-    return { id: "u:" + row.user_sub, sub: row.user_sub };
+    return {
+      id: "u:" + row.user_sub,
+      sub: row.user_sub,
+      email: row.user_email || "",
+      name: row.user_name || "",
+      picture: row.user_picture || "",
+    };
   } catch {
     return null;
   }
 }
 
+async function claimEmailEntitlement(env, ownerId, email) {
+  if (!env.DB || !email || !ownerId || !ownerId.startsWith("u:")) return;
+  const emailKey = "e:" + String(email).trim().toLowerCase();
+  try {
+    const existing = await env.DB.prepare("SELECT owner FROM ship_entitlements WHERE owner=?").bind(ownerId).first();
+    if (existing) return;
+    const pending = await env.DB.prepare("SELECT tier, status FROM ship_entitlements WHERE owner=? AND status='active'")
+      .bind(emailKey).first();
+    if (pending) {
+      await env.DB.prepare("UPDATE ship_entitlements SET owner=?, updated_at=? WHERE owner=?")
+        .bind(ownerId, new Date().toISOString(), emailKey).run();
+    }
+  } catch {}
+}
+
 async function ownerFor(request, env) {
   const session = await sessionOwner(request, env);
-  if (session) return { id: session.id, setCookie: null, signedIn: true };
+  if (session) {
+    if (session.email) await claimEmailEntitlement(env, session.id, session.email);
+    return { id: session.id, setCookie: null, signedIn: true, email: session.email };
+  }
   const v = visitorId(request);
   return { id: v.id, setCookie: v.setCookie, signedIn: false };
+}
+
+function googleCreds(env) {
+  return { clientId: env.GOOGLE_CLIENT_ID || "", clientSecret: env.GOOGLE_CLIENT_SECRET || "" };
+}
+
+function wantsHtml(request) {
+  const accept = request.headers.get("accept") || "";
+  return accept.includes("text/html");
+}
+
+function responseWithCookies(status, headersInit, cookies) {
+  const headers = new Headers(headersInit);
+  for (const cookie of cookies) headers.append("Set-Cookie", cookie);
+  return new Response(null, { status, headers });
+}
+
+async function handleAuthConfig(env) {
+  const g = googleCreds(env);
+  return json({ sign_in_ready: Boolean(g.clientId && g.clientSecret), email_link_ready: false });
+}
+
+async function handleAuthMe(request, env) {
+  const session = await sessionOwner(request, env);
+  if (!session) return json({ signedIn: false }, 401);
+  if (session.email) await claimEmailEntitlement(env, session.id, session.email);
+  const { tier } = await getPlanFor(session.id, env);
+  const plan = tier || "free";
+  return json({
+    signedIn: true,
+    user: { email: session.email || "", name: session.name || "", picture: session.picture || "" },
+    plan,
+    subscription: plan !== "free",
+  });
+}
+
+async function handleAuthLogout(request, env) {
+  const cookies = parseCookies(request);
+  const token = cookies.shipsite_session;
+  if (token && env.DB) {
+    try {
+      const hash = await sha256Hex(token);
+      await env.DB.prepare("DELETE FROM shipsite_sessions WHERE token_hash=?").bind(hash).run();
+      await env.DB.prepare("DELETE FROM sessions WHERE token_hash=?").bind(hash).run();
+    } catch {}
+  }
+  const clear = [
+    "shipsite_session=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax",
+    "shipsite_session_hint=; Path=/; Max-Age=0; Secure; SameSite=Lax",
+  ];
+  if (wantsHtml(request)) {
+    return responseWithCookies(303, { Location: "/", "Cache-Control": "no-store" }, clear);
+  }
+  const headers = new Headers({ ...JSON_HEADERS });
+  for (const cookie of clear) headers.append("Set-Cookie", cookie);
+  return new Response(JSON.stringify({ ok: true, signedOut: true }), { status: 200, headers });
+}
+
+async function handleGoogleStart(request, env) {
+  const g = googleCreds(env);
+  if (!g.clientId || !g.clientSecret) {
+    if (wantsHtml(request)) {
+      return new Response(null, {
+        status: 302,
+        headers: { Location: "/?sign_in_error=google_auth_not_configured", "Cache-Control": "no-store" },
+      });
+    }
+    return json({ error: "google_auth_not_configured" }, 409);
+  }
+  if (!env.DB) return json({ error: "storage_unavailable" }, 503);
+  const url = new URL(request.url);
+  const returnToRaw = url.searchParams.get("returnTo") || "/";
+  const returnTo = returnToRaw.startsWith("/") && !returnToRaw.startsWith("//") ? returnToRaw.slice(0, 300) : "/";
+  const state = crypto.randomUUID().replace(/-/g, "") + crypto.randomUUID().replace(/-/g, "").slice(0, 8);
+  const existingProof = parseCookies(request).aic_oauth_browser || "";
+  const browserProof = /^[a-f0-9]{32,64}$/.test(existingProof) ? existingProof : crypto.randomUUID().replace(/-/g, "");
+  const stateHash = await sha256Hex(state);
+  const browserHash = await sha256Hex(browserProof);
+  const nowMs = Date.now();
+  const expiresAt = new Date(nowMs + 600 * 1000).toISOString();
+  try {
+    await env.DB.prepare("DELETE FROM oauth_states WHERE expires_at < ?").bind(new Date(nowMs - 3600 * 1000).toISOString()).run();
+    await env.DB.prepare(
+      "INSERT INTO oauth_states (state_hash, browser_hash, return_to, expires_at, created_at) VALUES (?,?,?,?,?)",
+    ).bind(stateHash, browserHash, returnTo, expiresAt, new Date(nowMs).toISOString()).run();
+  } catch {
+    return json({ error: "storage_unavailable" }, 503);
+  }
+  const origin = originOf(request, env);
+  const callback = `${origin}/api/auth/google/callback`;
+  const authUrl = new URL("https://accounts.google.com/o/oauth2/v2/auth");
+  authUrl.searchParams.set("client_id", g.clientId);
+  authUrl.searchParams.set("redirect_uri", callback);
+  authUrl.searchParams.set("response_type", "code");
+  authUrl.searchParams.set("scope", "openid email profile");
+  authUrl.searchParams.set("state", state);
+  authUrl.searchParams.set("prompt", "select_account");
+  return responseWithCookies(302, { Location: authUrl.toString(), "Cache-Control": "no-store" }, [
+    `aic_oauth_browser=${browserProof}; Path=/api/auth; Max-Age=600; SameSite=Lax; Secure; HttpOnly`,
+    `aic_oauth_state=${state}; Path=/api/auth/google; Max-Age=600; SameSite=Lax; Secure; HttpOnly`,
+    `aic_oauth_return=${encodeURIComponent(returnTo)}; Path=/api/auth/google; Max-Age=600; SameSite=Lax; Secure; HttpOnly`,
+  ]);
+}
+
+async function handleGoogleCallback(request, env) {
+  const g = googleCreds(env);
+  if (!g.clientId || !g.clientSecret) {
+    if (wantsHtml(request)) {
+      return new Response(null, {
+        status: 302,
+        headers: { Location: "/?sign_in_error=google_auth_not_configured", "Cache-Control": "no-store" },
+      });
+    }
+    return json({ error: "google_auth_not_configured" }, 409);
+  }
+  const url = new URL(request.url);
+  const cookies = parseCookies(request);
+  const state = url.searchParams.get("state") || "";
+  const code = url.searchParams.get("code") || "";
+  const fail = (reason, status = 400) => {
+    if (wantsHtml(request)) {
+      return responseWithCookies(
+        302,
+        { Location: `/?sign_in_error=${encodeURIComponent(reason)}`, "Cache-Control": "no-store" },
+        [
+          "aic_oauth_state=; Path=/api/auth/google; Max-Age=0; SameSite=Lax; Secure; HttpOnly",
+          "aic_oauth_return=; Path=/api/auth/google; Max-Age=0; SameSite=Lax; Secure; HttpOnly",
+        ],
+      );
+    }
+    return json({ error: reason }, status);
+  };
+  if (!state) return fail("state_mismatch", 400);
+  if (!env.DB) return fail("storage_unavailable", 503);
+  const browserProof = cookies.aic_oauth_browser || "";
+  if (!browserProof) return fail("state_mismatch", 400);
+  let stateRow = null;
+  try {
+    const stateHash = await sha256Hex(state);
+    const browserHash = await sha256Hex(browserProof);
+    const nowIso = new Date().toISOString();
+    const res = await env.DB.prepare(
+      "UPDATE oauth_states SET consumed_at=? WHERE state_hash=? AND browser_hash=? AND consumed_at IS NULL AND expires_at > ?",
+    ).bind(nowIso, stateHash, browserHash, nowIso).run();
+    if (!res?.meta?.changes) return fail("state_mismatch", 400);
+    stateRow = await env.DB.prepare("SELECT return_to FROM oauth_states WHERE state_hash=?").bind(stateHash).first();
+  } catch {
+    return fail("storage_unavailable", 503);
+  }
+  if (!code) return fail("missing_code", 400);
+  const origin = originOf(request, env);
+  const callback = `${origin}/api/auth/google/callback`;
+  let tokenData = {};
+  try {
+    const tokenRes = await fetch("https://oauth2.googleapis.com/token", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({
+        code,
+        client_id: g.clientId,
+        client_secret: g.clientSecret,
+        redirect_uri: callback,
+        grant_type: "authorization_code",
+      }).toString(),
+    });
+    tokenData = await tokenRes.json().catch(() => ({}));
+    if (!tokenRes.ok || !tokenData.access_token) return fail("google_login_failed", 401);
+  } catch {
+    return fail("google_login_failed", 502);
+  }
+  let profile = null;
+  try {
+    const infoRes = await fetch("https://openidconnect.googleapis.com/v1/userinfo", {
+      headers: { Authorization: `Bearer ${tokenData.access_token}` },
+    });
+    profile = await infoRes.json().catch(() => null);
+    if (!infoRes.ok || !profile?.sub) return fail("google_login_failed", 401);
+  } catch {
+    return fail("google_login_failed", 502);
+  }
+  const sub = String(profile.sub);
+  const email = String(profile.email || "");
+  if (!email) return fail("google_login_failed", 401);
+  if (!env.DB) return json({ error: "storage_unavailable" }, 503);
+  const token = crypto.randomUUID().replace(/-/g, "") + crypto.randomUUID().replace(/-/g, "");
+  const tokenHash = await sha256Hex(token);
+  const now = new Date();
+  const expires = new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000).toISOString();
+  try {
+    await env.DB.prepare(
+      "INSERT INTO shipsite_sessions (id, token_hash, user_sub, user_email, user_name, user_picture, expires_at, created_at) VALUES (?,?,?,?,?,?,?,?)",
+    ).bind(
+      "ses_" + crypto.randomUUID().replace(/-/g, "").slice(0, 16),
+      tokenHash,
+      sub,
+      email,
+      String(profile.name || ""),
+      String(profile.picture || ""),
+      expires,
+      now.toISOString(),
+    ).run();
+  } catch {
+    return fail("session_failed", 503);
+  }
+  let returnTo = "/";
+  {
+    const fromRow = stateRow && typeof stateRow.return_to === "string" ? stateRow.return_to : "";
+    let candidate = fromRow;
+    if (!candidate) {
+      try { candidate = decodeURIComponent(cookies.aic_oauth_return || "/"); } catch { candidate = "/"; }
+    }
+    if (candidate.startsWith("/") && !candidate.startsWith("//")) returnTo = candidate;
+  }
+  return responseWithCookies(302, { Location: returnTo, "Cache-Control": "no-store" }, [
+    `shipsite_session=${token}; Path=/; Max-Age=2592000; SameSite=Lax; Secure; HttpOnly`,
+    `shipsite_session_hint=${encodeURIComponent(email)}; Path=/; Max-Age=2592000; SameSite=Lax; Secure`,
+    "aic_oauth_state=; Path=/api/auth/google; Max-Age=0; SameSite=Lax; Secure; HttpOnly",
+    "aic_oauth_return=; Path=/api/auth/google; Max-Age=0; SameSite=Lax; Secure; HttpOnly",
+  ]);
 }
 
 function currentPeriod() {
@@ -432,6 +690,9 @@ async function handleCheckout(request, env) {
     "subscription_data[metadata][order_id]": orderId,
     "subscription_data[metadata][shipsite_project_id]": env.SHIPSITE_PROJECT_ID || "",
     "subscription_data[metadata][shipsite_tier_id]": planId,
+    "payment_intent_data[metadata][order_id]": orderId,
+    "payment_intent_data[metadata][shipsite_project_id]": env.SHIPSITE_PROJECT_ID || "",
+    "payment_intent_data[metadata][shipsite_tier_id]": planId,
   };
   const priceId = planId === "pro" ? env.STRIPE_PRICE_PRO : env.STRIPE_PRICE_PRO_ANNUAL;
   if (priceId) {
@@ -507,55 +768,7 @@ async function handlePayWebhook(request, env) {
   return fulfillStripeEvent(event, env);
 }
 
-// Shared by POST /api/pay/webhook and the platform relay mount. Receives an
-// ALREADY VERIFIED Stripe event; never verifies signatures here.
-export async function fulfillStripeEvent(event, env) {
-  const obj = event?.data?.object || {};
-  const eventKey = `${event?.id || ""}:${event?.type || ""}:${obj?.id || ""}`;
-  // Only events tagged for this project may grant anything.
-  if (obj.metadata?.shipsite_project_id && env.SHIPSITE_PROJECT_ID && obj.metadata.shipsite_project_id !== env.SHIPSITE_PROJECT_ID) {
-    return json({ received: true, ignored: "project_mismatch" });
-  }
-  if (event.type === "checkout.session.completed" || event.type === "invoice.paid") {
-    const session = event.type === "checkout.session.completed" ? obj : null;
-    const orderId = session?.client_reference_id || session?.metadata?.order_id || obj?.metadata?.order_id;
-    const ref = session?.id || obj.subscription || obj.id || "";
-    if (session && session.payment_status && session.payment_status !== "paid") return json({ received: true, pending: true });
-    if (orderId && env.DB) {
-      const order = await env.DB.prepare("SELECT * FROM ship_orders WHERE id=?").bind(orderId).first();
-      if (!order) return json({ received: true, ignored: "unknown_order" });
-      if (order.tier !== (session?.metadata?.shipsite_tier_id || order.tier)) return json({ received: true, ignored: "tier_mismatch" });
-      if (session?.amount_total != null && order.amount_cents != null && session.amount_total < order.amount_cents) {
-        return json({ received: true, ignored: "amount_mismatch" });
-      }
-      try {
-        await env.DB.prepare("INSERT OR IGNORE INTO ship_events_dedupe (event_key, kind, created_at) VALUES (?,?,?)")
-          .bind(eventKey, event.type, new Date().toISOString()).run();
-      } catch {}
-      await grantEntitlement(env, { orderId, owner: order.owner, tier: order.tier, providerRef: ref });
-    }
-    return json({ received: true });
-  }
-  if (event.type === "customer.subscription.deleted" || event.type === "charge.refunded") {
-    try {
-      await env.DB.prepare("INSERT OR IGNORE INTO ship_events_dedupe (event_key, kind, created_at) VALUES (?,?,?)")
-        .bind(eventKey, event.type, new Date().toISOString()).run();
-    } catch {}
-    if (env.DB) {
-      const ownerTag = obj.metadata?.owner || obj.customer;
-      if (event.type === "customer.subscription.deleted" && ownerTag) {
-        await env.DB.prepare("UPDATE ship_entitlements SET status='cancelled', updated_at=? WHERE owner=?")
-          .bind(new Date().toISOString(), ownerTag).run();
-      }
-      if (event.type === "charge.refunded" && obj.id) {
-        await env.DB.prepare("UPDATE ship_entitlements SET status='refunded', updated_at=? WHERE provider_ref IN (SELECT provider_ref FROM ship_orders WHERE provider_ref=?)")
-          .bind(new Date().toISOString(), obj.id).run();
-      }
-    }
-    return json({ received: true });
-  }
-  return json({ received: true, ignored: true });
-}
+export { fulfillStripeEvent };
 
 async function handlePayPortal(request, env) {
   if (!payStatus(env).keysBound) {
@@ -584,7 +797,11 @@ export async function handleApi(request, env) {
   let pathname = "/";
   try { pathname = new URL(request.url).pathname.replace(/\/+$/, "") || "/"; } catch { return null; }
   if (!pathname.startsWith("/api/")) return null;
-  if (pathname === "/api/auth/config") return json({ sign_in_ready: false, email_link_ready: false });
+  if (pathname === "/api/auth/config") return handleAuthConfig(env);
+  if (pathname === "/api/auth/me") return handleAuthMe(request, env);
+  if (pathname === "/api/auth/logout") return handleAuthLogout(request, env);
+  if (pathname === "/api/auth/google/start") return handleGoogleStart(request, env);
+  if (pathname === "/api/auth/google/callback") return handleGoogleCallback(request, env);
   if (pathname === "/api/contact" || pathname === "/api/_site/contact") return handleContact(request, env);
   if (pathname === "/api/_site/events") return handleEvents(request, env);
   if (pathname === "/api/usage/composite") return handleUsage(request, env);
